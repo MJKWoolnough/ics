@@ -1509,5 +1509,18 @@ func TestJournal(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "BEGIN:VJOURNAL\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VJOURNAL\r\n",
 		},
+		{ // 62
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nDESCRIPTION:\"My Description\"\r\nEND:VJOURNAL",
+			Output: "BEGIN:VJOURNAL\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nDESCRIPTION:\"My Description\"\r\nEND:VJOURNAL\r\n",
+		},
+		{ // 63
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nDESCRIPTION:\"My Description\"\r\nDESCRIPTION:\"Another Description\"\r\nEND:VJOURNAL",
+			Output: "BEGIN:VJOURNAL\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nDESCRIPTION:\"My Description\"\r\nDESCRIPTION:\"Another Description\"\r\nEND:VJOURNAL\r\n",
+		},
+		{ // 64
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nDESCRIPTION:My;\r\nEND:VJOURNAL",
+			Error:  ErrInvalidText,
+			Output: "BEGIN:VJOURNAL\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VJOURNAL\r\n",
+		},
 	})
 }
