@@ -1597,3 +1597,41 @@ func TestJournal(t *testing.T) {
 		},
 	})
 }
+
+func TestFreeBusy(t *testing.T) {
+	testSection[FreeBusy](t, []sectionTest{
+		{ // 1
+			Error:  io.ErrUnexpectedEOF,
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 2
+			Input:  "+",
+			Error:  ErrInvalidContentLine,
+			Output: "BEGIN:VEVENT\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:VEVENT\r\n",
+		},
+		{ // 3
+			Input:  "END:VFREEBUSY",
+			Error:  ErrMissingRequired,
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 4
+			Input:  "DTSTAMP:20261119T200528Z\r\nEND:VFREEBUSY",
+			Error:  ErrMissingRequired,
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 5
+			Input:  "UID:1\r\nEND:VFREEBUSY",
+			Error:  ErrMissingRequired,
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:00010101T000000Z\r\nUID:1\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 6
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VFREEBUSY",
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 7
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VOOD",
+			Error:  ErrInvalidEnd,
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VFREEBUSY\r\n",
+		},
+	})
+}
