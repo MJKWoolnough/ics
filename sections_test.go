@@ -1744,5 +1744,18 @@ func TestFreeBusy(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VFREEBUSY\r\n",
 		},
+		{ // 29
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nATTENDEE:http://example.com\r\nEND:VFREEBUSY",
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nATTENDEE:http://example.com\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 30
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nATTENDEE:http://example.com\r\nATTENDEE:http://another.com\r\nEND:VFREEBUSY",
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nATTENDEE:http://example.com\r\nATTENDEE:http://another.com\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 31
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nATTENDEE:http://a%:b@example.com;\r\nEND:VFREEBUSY",
+			Error:  url.EscapeError("%"),
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VFREEBUSY\r\n",
+		},
 	})
 }
