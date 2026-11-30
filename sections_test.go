@@ -1666,5 +1666,19 @@ func TestFreeBusy(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "BEGIN:VJOURNAL\r\nDTSTAMP:20261119T200528Z\r\nUID:\r\nEND:VJOURNAL\r\n",
 		},
+		{ // 14
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nCONTACT:My Contact\r\nEND:VFREEBUSY",
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nCONTACT:My Contact\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 15
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nCONTACT:My Contact\r\nCONTACT:Another Contact\r\nEND:VFREEBUSY",
+			Error:  ErrMultiple,
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nCONTACT:My Contact\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 16
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nCONTACT:My Contact;\r\nEND:VFREEBUSY",
+			Error:  ErrInvalidText,
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VFREEBUSY\r\n",
+		},
 	})
 }
