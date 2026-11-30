@@ -7,6 +7,7 @@ declare currProperty="";
 declare valueType=false;
 declare -a values;
 declare -a params;
+
 function printProperty() {
 	if [ -z "$currProperty" ]; then
 		return;
