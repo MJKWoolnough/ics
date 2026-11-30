@@ -1757,5 +1757,18 @@ func TestFreeBusy(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VFREEBUSY\r\n",
 		},
+		{ // 32
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nCOMMENT:My Comment\r\nEND:VFREEBUSY",
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nCOMMENT:My Comment\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 33
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nCOMMENT:My Comment\r\nCOMMENT:Another Comment\r\nEND:VFREEBUSY",
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nCOMMENT:My Comment\r\nCOMMENT:Another Comment\r\nEND:VFREEBUSY\r\n",
+		},
+		{ // 34
+			Input:  "DTSTAMP:20261119T200528Z\r\nUID:1\r\nCOMMENT:My Comment;\r\nEND:VFREEBUSY",
+			Error:  ErrInvalidText,
+			Output: "BEGIN:VFREEBUSY\r\nDTSTAMP:20261119T200528Z\r\nUID:1\r\nEND:VFREEBUSY\r\n",
+		},
 	})
 }
