@@ -1908,3 +1908,46 @@ func TestTimezone(t *testing.T) {
 		},
 	})
 }
+
+func TestStandard(t *testing.T) {
+	testSection[Standard](t, []sectionTest{
+		{ // 1
+			Error:  io.ErrUnexpectedEOF,
+			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:STANDARD\r\n",
+		},
+		{ // 2
+			Input:  "+",
+			Error:  ErrInvalidContentLine,
+			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:STANDARD\r\n",
+		},
+		{ // 3
+			Input:  "END:STANDARD",
+			Error:  ErrMissingRequired,
+			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:STANDARD\r\n",
+		},
+		{ // 4
+			Input:  "TZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD",
+			Error:  ErrMissingRequired,
+			Output: "BEGIN:STANDARD\r\nDTSTART:\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD\r\n",
+		},
+		{ // 5
+			Input:  "DTSTART:20250403T010203Z\r\nTZOFFSETFROM:0200\r\nEND:STANDARD",
+			Error:  ErrMissingRequired,
+			Output: "BEGIN:STANDARD\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:\r\nTZOFFSETFROM:0200\r\nEND:STANDARD\r\n",
+		},
+		{ // 6
+			Input:  "DTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nEND:STANDARD",
+			Error:  ErrMissingRequired,
+			Output: "BEGIN:STANDARD\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:\r\nEND:STANDARD\r\n",
+		},
+		{ // 7
+			Input:  "DTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD",
+			Output: "BEGIN:STANDARD\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD\r\n",
+		},
+		{ // 7
+			Input:  "DTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDAR",
+			Error:  ErrInvalidEnd,
+			Output: "BEGIN:STANDARD\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD\r\n",
+		},
+	})
+}
