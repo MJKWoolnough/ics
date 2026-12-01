@@ -1802,3 +1802,40 @@ func TestFreeBusy(t *testing.T) {
 		},
 	})
 }
+
+func TestTimezone(t *testing.T) {
+	testSection[Timezone](t, []sectionTest{
+		{ // 1
+			Error:  io.ErrUnexpectedEOF,
+			Output: "BEGIN:VTIMEZONE\r\nTZID:\r\nEND:VTIMEZONE\r\n",
+		},
+		{ // 2
+			Input:  "+",
+			Error:  ErrInvalidContentLine,
+			Output: "BEGIN:VTIMEZONE\r\nTZID:\r\nEND:VTIMEZONE\r\n",
+		},
+		{ // 3
+			Input:  "END:VTIMEZONE",
+			Error:  ErrMissingRequired,
+			Output: "BEGIN:VTIMEZONE\r\nTZID:\r\nEND:VTIMEZONE\r\n",
+		},
+		{ // 4
+			Input:  "TZID:a\r\nEND:VTIMEZONE",
+			Error:  ErrRequirementNotMet,
+			Output: "BEGIN:VTIMEZONE\r\nTZID:a\r\nEND:VTIMEZONE\r\n",
+		},
+		{ // 5
+			Input:  "BEGIN:STANDARD\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD\r\nTZID:a\r\nEND:VTIMEZONE",
+			Output: "BEGIN:VTIMEZONE\r\nTZID:a\r\nBEGIN:STANDARD\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\n",
+		},
+		{ // 6
+			Input:  "BEGIN:DAYLIGHT\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:DAYLIGHT\r\nTZID:a\r\nEND:VTIMEZONE",
+			Output: "BEGIN:VTIMEZONE\r\nTZID:a\r\nBEGIN:DAYLIGHT\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\n",
+		},
+		{ // 7
+			Input:  "BEGIN:STANDARD\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD\r\nTZID:a\r\nEND:VTIMEZON",
+			Error:  ErrInvalidEnd,
+			Output: "BEGIN:VTIMEZONE\r\nTZID:a\r\nBEGIN:STANDARD\r\nDTSTART:20250403T010203Z\r\nTZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD\r\nEND:VTIMEZONE\r\n",
+		},
+	})
+}
