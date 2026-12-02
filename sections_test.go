@@ -2194,3 +2194,31 @@ func TestDaylight(t *testing.T) {
 		},
 	})
 }
+
+func TestAlarmAudio(t *testing.T) {
+	testSection[AlarmAudio](t, []sectionTest{
+		{ // 1
+			Error:  io.ErrUnexpectedEOF,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 2
+			Input:  "+",
+			Error:  ErrInvalidContentLine,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 3
+			Input:  "END:VALARM",
+			Error:  ErrMissingRequired,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 4
+			Input:  "TRIGGER:P1W\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\n",
+		},
+		{ // 5
+			Input:  "TRIGGER:P1W\r\nEND:VALAR",
+			Error:  ErrInvalidEnd,
+			Output: "TRIGGER:P1W\r\n",
+		},
+	})
+}
