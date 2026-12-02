@@ -387,11 +387,11 @@ function printSection() {
 		fi;
 	done;
 
-	if $nl; then
-		echo;
-	fi;
-
 	if [ "${sectionName:0:6}" != "VALARM" ]; then
+		if $nl; then
+			echo;
+		fi;
+
 		echo "	w.WriteString(\"END:$sectionName\r\n\")";
 	fi;
 
