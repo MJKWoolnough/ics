@@ -3083,7 +3083,6 @@ func (s *AlarmAudio) encode(w writer) {
 	if s.DefaultAlarm != nil {
 		s.DefaultAlarm.encode(w)
 	}
-
 }
 
 func (s *AlarmAudio) valid() error {
@@ -3397,7 +3396,6 @@ func (s *AlarmDisplay) encode(w writer) {
 	if s.DefaultAlarm != nil {
 		s.DefaultAlarm.encode(w)
 	}
-
 }
 
 func (s *AlarmDisplay) valid() error {
@@ -3740,7 +3738,6 @@ func (s *AlarmEmail) encode(w writer) {
 	if s.DefaultAlarm != nil {
 		s.DefaultAlarm.encode(w)
 	}
-
 }
 
 func (s *AlarmEmail) valid() error {
@@ -4054,7 +4051,6 @@ func (s *AlarmURI) encode(w writer) {
 	if s.DefaultAlarm != nil {
 		s.DefaultAlarm.encode(w)
 	}
-
 }
 
 func (s *AlarmURI) valid() error {
