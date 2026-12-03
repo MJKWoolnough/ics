@@ -2284,5 +2284,19 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 19
+			Input:  "TRIGGER:P1W\r\nUID:1\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nUID:1\r\n",
+		},
+		{ // 20
+			Input:  "TRIGGER:P1W\r\nUID:1\r\nUID:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "TRIGGER:P1W\r\nUID:1\r\n",
+		},
+		{ // 21
+			Input:  "TRIGGER:P1W\r\nUID:1;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
