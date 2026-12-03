@@ -2239,5 +2239,19 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  ErrMultiple,
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 10
+			Input:  "TRIGGER:P1W\r\nDURATION:PT1H\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nDURATION:PT1H\r\n",
+		},
+		{ // 11
+			Input:  "TRIGGER:P1W\r\nDURATION:PT1H\r\nDURATION:PT2H\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "TRIGGER:P1W\r\nDURATION:PT1H\r\n",
+		},
+		{ // 12
+			Input:  "TRIGGER:P1W\r\nDURATION:T1H\r\nEND:VALARM",
+			Error:  ErrInvalidDuration,
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
