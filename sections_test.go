@@ -1913,17 +1913,17 @@ func TestStandard(t *testing.T) {
 	testSection[Standard](t, []sectionTest{
 		{ // 1
 			Error:  io.ErrUnexpectedEOF,
-			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:STANDARD\r\n",
+			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nEND:STANDARD\r\n",
 		},
 		{ // 2
 			Input:  "+",
 			Error:  ErrInvalidContentLine,
-			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:STANDARD\r\n",
+			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nEND:STANDARD\r\n",
 		},
 		{ // 3
 			Input:  "END:STANDARD",
 			Error:  ErrMissingRequired,
-			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:STANDARD\r\n",
+			Output: "BEGIN:STANDARD\r\nDTSTAMP:00010101T000000Z\r\nEND:STANDARD\r\n",
 		},
 		{ // 4
 			Input:  "TZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:STANDARD",
@@ -2056,17 +2056,17 @@ func TestDaylight(t *testing.T) {
 	testSection[Daylight](t, []sectionTest{
 		{ // 1
 			Error:  io.ErrUnexpectedEOF,
-			Output: "BEGIN:DAYLIGHT\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:DAYLIGHT\r\n",
+			Output: "BEGIN:DAYLIGHT\r\nDTSTAMP:00010101T000000Z\r\nEND:DAYLIGHT\r\n",
 		},
 		{ // 2
 			Input:  "+",
 			Error:  ErrInvalidContentLine,
-			Output: "BEGIN:DAYLIGHT\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:DAYLIGHT\r\n",
+			Output: "BEGIN:DAYLIGHT\r\nDTSTAMP:00010101T000000Z\r\nEND:DAYLIGHT\r\n",
 		},
 		{ // 3
 			Input:  "END:DAYLIGHT",
 			Error:  ErrMissingRequired,
-			Output: "BEGIN:DAYLIGHT\r\nDTSTAMP:00010101T000000Z\r\nUID:\r\nEND:DAYLIGHT\r\n",
+			Output: "BEGIN:DAYLIGHT\r\nDTSTAMP:00010101T000000Z\r\nEND:DAYLIGHT\r\n",
 		},
 		{ // 4
 			Input:  "TZOFFSETTO:0100\r\nTZOFFSETFROM:0200\r\nEND:DAYLIGHT",
