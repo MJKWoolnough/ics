@@ -2229,5 +2229,15 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  ErrInvalidEnd,
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 8
+			Input:  "TRIGGER:1\r\nEND:VALARM",
+			Error:  ErrInvalidDuration,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 9
+			Input:  "TRIGGER:P1W\r\nTRIGGER:P2W\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
