@@ -2253,5 +2253,23 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  ErrInvalidDuration,
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 13
+			Input:  "TRIGGER:P1W\r\nREPEAT:1\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nREPEAT:1\r\n",
+		},
+		{ // 14
+			Input:  "TRIGGER:P1W\r\nREPEAT:1\r\nREPEAT:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "TRIGGER:P1W\r\nREPEAT:1\r\n",
+		},
+		{ // 15
+			Input: "TRIGGER:P1W\r\nREPEAT:x\r\nEND:VALARM",
+			Error: &strconv.NumError{
+				Func: "ParseInt",
+				Num:  "x",
+				Err:  strconv.ErrSyntax,
+			},
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
