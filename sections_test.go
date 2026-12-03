@@ -2311,5 +2311,19 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 25
+			Input:  "TRIGGER:P1W\r\nSTATUS:ACTIVE\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nSTATUS:ACTIVE\r\n",
+		},
+		{ // 26
+			Input:  "TRIGGER:P1W\r\nSTATUS:ACTIVE\r\nSTATUS:COMPLETED\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "TRIGGER:P1W\r\nSTATUS:ACTIVE\r\n",
+		},
+		{ // 27
+			Input:  "TRIGGER:P1W\r\nSTATUS:UNKNOWN\r\nEND:VALARM",
+			Error:  ErrInvalidValue,
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
