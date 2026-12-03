@@ -2271,5 +2271,18 @@ func TestAlarmAudio(t *testing.T) {
 			},
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 16
+			Input:  "TRIGGER:P1W\r\nATTACH:http://example.com\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nATTACH:http://example.com\r\n",
+		},
+		{ // 17
+			Input:  "TRIGGER:P1W\r\nATTACH:http://example.com\r\nATTACH:http://another.com\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nATTACH:http://example.com\r\nATTACH:http://another.com\r\n",
+		},
+		{ // 18
+			Input:  "TRIGGER:P1W\r\nATTACH:http://a%:b@example.com\r\nEND:VALARM",
+			Error:  url.EscapeError("%"),
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
