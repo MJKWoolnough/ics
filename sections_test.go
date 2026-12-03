@@ -2298,5 +2298,18 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 22
+			Input:  "TRIGGER:P1W\r\nALARM-AGENT:A\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nALARM-AGENT:A\r\n",
+		},
+		{ // 23
+			Input:  "TRIGGER:P1W\r\nALARM-AGENT:A\r\nALARM-AGENT:B\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nALARM-AGENT:A\r\nALARM-AGENT:B\r\n",
+		},
+		{ // 24
+			Input:  "TRIGGER:P1W\r\nALARM-AGENT:A;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
