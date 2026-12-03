@@ -2325,5 +2325,22 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  ErrInvalidValue,
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 28
+			Input:  "TRIGGER:P1W\r\nLAST-TRIGGERED:20250413T010203Z\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nLAST-TRIGGERED:20250413T010203Z\r\n",
+		},
+		{ // 29
+			Input:  "TRIGGER:P1W\r\nLAST-TRIGGERED:20250413T010203Z\r\nLAST-TRIGGERED:20250423T010203Z\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nLAST-TRIGGERED:20250413T010203Z\r\nLAST-TRIGGERED:20250423T010203Z\r\n",
+		},
+		{ // 30
+			Input: "TRIGGER:P1W\r\nLAST-TRIGGERED:20250443T010203Z\r\nEND:VALARM",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405Z",
+				Value:   "20250443T010203Z",
+				Message: ": day out of range",
+			},
+			Output: "TRIGGER:P1W\r\nLAST-TRIGGERED:20250443T010203Z\r\n",
+		},
 	})
 }
