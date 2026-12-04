@@ -2360,5 +2360,19 @@ func TestAlarmAudio(t *testing.T) {
 			},
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 34
+			Input:  "TRIGGER:P1W\r\nPROXIMITY:1\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nPROXIMITY:1\r\n",
+		},
+		{ // 35
+			Input:  "TRIGGER:P1W\r\nPROXIMITY:1\r\nPROXIMITY:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "TRIGGER:P1W\r\nPROXIMITY:1\r\n",
+		},
+		{ // 36
+			Input:  "TRIGGER:P1W\r\nPROXIMITY:1;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
