@@ -2392,5 +2392,19 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 41
+			Input:  "TRIGGER:P1W\r\nRELATED-TO:1\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nRELATED-TO:1\r\n",
+		},
+		{ // 42
+			Input:  "TRIGGER:P1W\r\nRELATED-TO:1\r\nRELATED-TO:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "TRIGGER:P1W\r\nRELATED-TO:1\r\n",
+		},
+		{ // 43
+			Input:  "TRIGGER:P1W\r\nRELATED-TO:1;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
