@@ -2374,5 +2374,23 @@ func TestAlarmAudio(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "TRIGGER:P1W\r\n",
 		},
+		{ // 37
+			Input:  "TRIGGER:P1W\r\nGEO-LOCATION:http://example.com\r\nEND:VALARM",
+			Error:  ErrRequirementNotMet,
+			Output: "TRIGGER:P1W\r\nGEO-LOCATION:http://example.com\r\n",
+		},
+		{ // 38
+			Input:  "TRIGGER:P1W\r\nPROXIMITY:1\r\nGEO-LOCATION:http://example.com\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nPROXIMITY:1\r\nGEO-LOCATION:http://example.com\r\n",
+		},
+		{ // 39
+			Input:  "TRIGGER:P1W\r\nPROXIMITY:1\r\nGEO-LOCATION:http://example.com\r\nGEO-LOCATION:http://another.com\r\nEND:VALARM",
+			Output: "TRIGGER:P1W\r\nPROXIMITY:1\r\nGEO-LOCATION:http://example.com\r\nGEO-LOCATION:http://another.com\r\n",
+		},
+		{ // 40
+			Input:  "TRIGGER:P1W\r\nPROXIMITY:1\r\nGEO-LOCATION:http://a%:b@example.com\r\nEND:VALARM",
+			Error:  url.EscapeError("%"),
+			Output: "TRIGGER:P1W\r\n",
+		},
 	})
 }
