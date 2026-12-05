@@ -2519,5 +2519,19 @@ func TestAlarmDisplay(t *testing.T) {
 			},
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
 		},
+		{ // 20
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nUID:1\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nUID:1\r\n",
+		},
+		{ // 21
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nUID:1\r\nUID:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nUID:1\r\n",
+		},
+		{ // 22
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nUID:x;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
+		},
 	})
 }
