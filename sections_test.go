@@ -2577,5 +2577,23 @@ func TestAlarmDisplay(t *testing.T) {
 			},
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nLAST-TRIGGERED:20250443T010203Z\r\n",
 		},
+		{ // 32
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nACKNOWLEDGED:20250413T010203Z\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nACKNOWLEDGED:20250413T010203Z\r\n",
+		},
+		{ // 33
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nACKNOWLEDGED:20250413T010203Z\r\nACKNOWLEDGED:20250423T010203Z\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nACKNOWLEDGED:20250413T010203Z\r\n",
+		},
+		{ // 34
+			Input: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nACKNOWLEDGED:20250443T010203Z\r\nEND:VALARM",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405Z",
+				Value:   "20250443T010203Z",
+				Message: ": day out of range",
+			},
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
+		},
 	})
 }
