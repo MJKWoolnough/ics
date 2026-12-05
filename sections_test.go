@@ -2595,5 +2595,19 @@ func TestAlarmDisplay(t *testing.T) {
 			},
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
 		},
+		{ // 35
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nPROXIMITY:1\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nPROXIMITY:1\r\n",
+		},
+		{ // 36
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nPROXIMITY:1\r\nPROXIMITY:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nPROXIMITY:1\r\n",
+		},
+		{ // 37
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nPROXIMITY:1;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
+		},
 	})
 }
