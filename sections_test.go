@@ -2533,5 +2533,18 @@ func TestAlarmDisplay(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
 		},
+		{ // 23
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nALARM-AGENT:A\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nALARM-AGENT:A\r\n",
+		},
+		{ // 24
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nALARM-AGENT:A\r\nALARM-AGENT:B\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nALARM-AGENT:A\r\nALARM-AGENT:B\r\n",
+		},
+		{ // 25
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nALARM-AGENT:A;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
+		},
 	})
 }
