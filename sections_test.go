@@ -2627,5 +2627,19 @@ func TestAlarmDisplay(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
 		},
+		{ // 42
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nRELATED-TO:1\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nRELATED-TO:1\r\n",
+		},
+		{ // 43
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nRELATED-TO:1\r\nRELATED-TO:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nRELATED-TO:1\r\n",
+		},
+		{ // 44
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nRELATED-TO:1;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
+		},
 	})
 }
