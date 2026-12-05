@@ -2501,5 +2501,23 @@ func TestAlarmDisplay(t *testing.T) {
 			Error:  ErrInvalidDuration,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
 		},
+		{ // 17
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nREPEAT:1\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nREPEAT:1\r\n",
+		},
+		{ // 18
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nREPEAT:1\r\nREPEAT:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nREPEAT:1\r\n",
+		},
+		{ // 19
+			Input: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nREPEAT:x\r\nEND:VALARM",
+			Error: &strconv.NumError{
+				Func: "ParseInt",
+				Num:  "x",
+				Err:  strconv.ErrSyntax,
+			},
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
+		},
 	})
 }
