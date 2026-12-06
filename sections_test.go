@@ -2657,3 +2657,50 @@ func TestAlarmDisplay(t *testing.T) {
 		},
 	})
 }
+
+func TestAlarmEmail(t *testing.T) {
+	testSection[AlarmEmail](t, []sectionTest{
+		{ // 1
+			Error:  io.ErrUnexpectedEOF,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 2
+			Input:  "+",
+			Error:  ErrInvalidContentLine,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 3
+			Input:  "END:VALARM",
+			Error:  ErrMissingRequired,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 4
+			Input:  "TRIGGER:P1W\r\nEND:VALARM",
+			Error:  ErrMissingRequired,
+			Output: "TRIGGER:P1W\r\n",
+		},
+		{ // 5
+			Input:  "DESCRIPTION:A\r\nEND:VALARM",
+			Error:  ErrMissingRequired,
+			Output: "DESCRIPTION:A\r\n",
+		},
+		{ // 6
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nEND:VALARM",
+			Error:  ErrMissingRequired,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
+		},
+		{ // 7
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\n",
+		},
+		{ // 8
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
+		},
+		{ // 9
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\nEND:VALAR",
+			Error:  ErrInvalidEnd,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\n",
+		},
+	})
+}
