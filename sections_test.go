@@ -2855,5 +2855,19 @@ func TestAlarmEmail(t *testing.T) {
 			},
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
+		{ // 40
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\n",
+		},
+		{ // 41
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nPROXIMITY:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\n",
+		},
+		{ // 42
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
+		},
 	})
 }
