@@ -2962,5 +2962,14 @@ func TestAlarmURI(t *testing.T) {
 			Error:  ErrInvalidEnd,
 			Output: "URI:http://example.com\r\nDURATION:PT1H\r\n",
 		},
+		{ // 9
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\nEND:UNKNOWN\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
+		{ // 10
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\nEND:UNKNOW\r\nEND:VALARM",
+			Error:  ErrInvalidEnd,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
 	})
 }
