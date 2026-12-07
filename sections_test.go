@@ -2698,74 +2698,79 @@ func TestAlarmEmail(t *testing.T) {
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
 		{ // 9
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\nREPEAT:1\r\nEND:VALARM",
+			Error:  ErrRequirementNotMet,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\nREPEAT:1\r\n",
+		},
+		{ // 10
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\nEND:VALAR",
 			Error:  ErrInvalidEnd,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\n",
 		},
-		{ // 10
+		{ // 11
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\nEND:UNKNOWN\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 11
+		{ // 12
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\nEND:UNKNOW\r\nEND:VALARM",
 			Error:  ErrInvalidEnd,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 12
+		{ // 13
 			Input:  "DESCRIPTION:A\r\nDESCRIPTION:C\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 13
+		{ // 14
 			Input:  "DESCRIPTION:A;\r\n\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "DESCRIPTION:A\r\nTRIGGER:\r\nSUMMARY:\r\n",
 		},
-		{ // 14
+		{ // 15
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nTRIGGER:P2W\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 15
+		{ // 16
 			Input:  "DESCRIPTION:A\r\nTRIGGER:1\r\nSUMMARY:B\r\nREPEAT:1\r\nEND:VALARM",
 			Error:  ErrInvalidDuration,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 16
+		{ // 17
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nSUMMARY:C\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 17
+		{ // 18
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B;\r\nREPEAT:1\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:\r\n",
 		},
-		{ // 18
+		{ // 19
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nATTENDEE:http://example.com\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nATTENDEE:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 19
+		{ // 20
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nATTENDEE:http://example.com\r\nATTENDEE:http://other.com\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nATTENDEE:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 20
+		{ // 21
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nATTENDEE:http://a%:b@example.com\r\nEND:VALARM",
 			Error:  url.EscapeError("%"),
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 21
+		{ // 22
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:1\r\nEND:VALARM",
 			Error:  ErrInvalidDuration,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\n",
 		},
-		{ // 22
+		{ // 23
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\nDURATION:PT2H\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nDURATION:PT1H\r\n",
 		},
-		{ // 23
+		{ // 24
 			Input: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:x\r\nEND:VALARM",
 			Error: &strconv.NumError{
 				Func: "ParseInt",
@@ -2774,61 +2779,61 @@ func TestAlarmEmail(t *testing.T) {
 			},
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\n",
 		},
-		{ // 24
+		{ // 25
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nREPEAT:2\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 25
+		{ // 26
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nUID:1\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nUID:1\r\n",
 		},
-		{ // 26
+		{ // 27
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nUID:1\r\nUID:2\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nUID:1\r\n",
 		},
-		{ // 27
+		{ // 28
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nUID:1;\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 28
+		{ // 29
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nALARM-AGENT:C\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nALARM-AGENT:C\r\n",
 		},
-		{ // 29
+		{ // 30
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nALARM-AGENT:C\r\nALARM-AGENT:D\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nALARM-AGENT:C\r\nALARM-AGENT:D\r\n",
 		},
-		{ // 30
+		{ // 31
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nALARM-AGENT:C;\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 31
+		{ // 32
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nSTATUS:COMPLETED\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nSTATUS:COMPLETED\r\n",
 		},
-		{ // 32
+		{ // 33
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nSTATUS:COMPLETED\r\nSTATUS:ACTIVE\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nSTATUS:COMPLETED\r\n",
 		},
-		{ // 33
+		{ // 34
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nSTATUS:UNKNOWN\r\nEND:VALARM",
 			Error:  ErrInvalidValue,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 34
+		{ // 35
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\n",
 		},
-		{ // 35
+		{ // 36
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nLAST-TRIGGERED:20250423T010203Z\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nLAST-TRIGGERED:20250423T010203Z\r\n",
 		},
-		{ // 36
+		{ // 37
 			Input: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nLAST-TRIGGERED:20250443T010203Z\r\nEND:VALARM",
 			Error: &time.ParseError{
 				Layout:  "20060102T150405Z",
@@ -2837,16 +2842,16 @@ func TestAlarmEmail(t *testing.T) {
 			},
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nLAST-TRIGGERED:20250443T010203Z\r\n",
 		},
-		{ // 37
+		{ // 38
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\n",
 		},
-		{ // 38
+		{ // 39
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\nACKNOWLEDGED:20250423T010203Z\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\n",
 		},
-		{ // 39
+		{ // 40
 			Input: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nACKNOWLEDGED:20250443T010203Z\r\nEND:VALARM",
 			Error: &time.ParseError{
 				Layout:  "20060102T150405Z",
@@ -2855,62 +2860,62 @@ func TestAlarmEmail(t *testing.T) {
 			},
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 40
+		{ // 41
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\n",
 		},
-		{ // 41
+		{ // 42
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nPROXIMITY:2\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\n",
 		},
-		{ // 42
+		{ // 43
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1;\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
 		},
-		{ // 43
+		{ // 44
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nGEO-LOCATION:http://example.com\r\nEND:VALARM",
 			Error:  ErrRequirementNotMet,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nGEO-LOCATION:http://example.com\r\n",
 		},
-		{ // 44
+		{ // 45
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nGEO-LOCATION:http://example.com\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nGEO-LOCATION:http://example.com\r\n",
 		},
-		{ // 45
+		{ // 46
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nGEO-LOCATION:http://example.com\r\nGEO-LOCATION:http://another.com\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nGEO-LOCATION:http://example.com\r\nGEO-LOCATION:http://another.com\r\n",
 		},
-		{ // 46
+		{ // 47
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nPROXIMITY:1\r\nGEO-LOCATION:http://a%:b@example.com\r\nEND:VALARM",
 			Error:  url.EscapeError("%"),
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
 		},
-		{ // 47
+		{ // 48
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1\r\n",
 		},
-		{ // 48
+		{ // 49
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1\r\nRELATED-TO:2\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1\r\n",
 		},
-		{ // 49
+		{ // 50
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1;\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
 		},
-		{ // 50
+		{ // 51
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\nEND:VALARM",
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\n",
 		},
-		{ // 51
+		{ // 52
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\nDEFAULT-ALARM:FALSE\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\n",
 		},
-		{ // 52
+		{ // 53
 			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nDEFAULT-ALARM:OTHER\r\nEND:VALARM",
 			Error:  ErrInvalidBoolean,
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
