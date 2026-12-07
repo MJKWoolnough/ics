@@ -2887,5 +2887,19 @@ func TestAlarmEmail(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\n",
 		},
+		{ // 47
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1\r\nEND:VALARM",
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1\r\n",
+		},
+		{ // 48
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1\r\nRELATED-TO:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1\r\n",
+		},
+		{ // 49
+			Input:  "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\nRELATED-TO:1;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "DESCRIPTION:A\r\nTRIGGER:P1W\r\nSUMMARY:B\r\nREPEAT:1\r\n",
+		},
 	})
 }
