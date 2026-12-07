@@ -2922,3 +2922,45 @@ func TestAlarmEmail(t *testing.T) {
 		},
 	})
 }
+
+func TestAlarmURI(t *testing.T) {
+	testSection[AlarmURI](t, []sectionTest{
+		{ // 1
+			Error:  io.ErrUnexpectedEOF,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 2
+			Input:  "+",
+			Error:  ErrInvalidContentLine,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 3
+			Input:  "END:VALARM",
+			Error:  ErrMissingRequired,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 4
+			Input:  "URI:http://example.com\r\nEND:VALARM",
+			Error:  ErrRequirementNotMet,
+			Output: "TRIGGER:P1W\r\n",
+		},
+		{ // 5
+			Input:  "URI:http://example.com\r\nDURATION:PT1H\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nDURATION:PT1H\r\n",
+		},
+		{ // 6
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
+		{ // 7
+			Input:  "URI:http://example.com\r\nDURATION:PT1H\r\nREPEAT:1\r\nEND:VALARM",
+			Error:  ErrRequirementNotMet,
+			Output: "URI:http://example.com\r\nDURATION:PT1H\r\nREPEAT:1\r\n",
+		},
+		{ // 8
+			Input:  "URI:http://example.com\r\nDURATION:PT1H\r\nEND:VALAR",
+			Error:  ErrInvalidEnd,
+			Output: "URI:http://example.com\r\nDURATION:PT1H\r\n",
+		},
+	})
+}
