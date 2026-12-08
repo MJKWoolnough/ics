@@ -3063,5 +3063,23 @@ func TestAlarmURI(t *testing.T) {
 			},
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
+		{ // 29
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\n",
+		},
+		{ // 30
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\nACKNOWLEDGED:20250423T010203Z\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\n",
+		},
+		{ // 31
+			Input: "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250443T010203Z\r\nEND:VALARM",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405Z",
+				Value:   "20250443T010203Z",
+				Message: ": day out of range",
+			},
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
 	})
 }
