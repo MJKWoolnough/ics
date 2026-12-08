@@ -2991,5 +2991,19 @@ func TestAlarmURI(t *testing.T) {
 			Error:  ErrInvalidDuration,
 			Output: "URI:http://example.com\r\n",
 		},
+		{ // 15
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nREPEAT:2\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
+		{ // 16
+			Input: "URI:http://example.com\r\nREPEAT:x\r\nEND:VALARM",
+			Error: &strconv.NumError{
+				Func: "ParseInt",
+				Num:  "x",
+				Err:  strconv.ErrSyntax,
+			},
+			Output: "URI:http://example.com\r\nREPEAT:\r\n",
+		},
 	})
 }
