@@ -2981,5 +2981,15 @@ func TestAlarmURI(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "URI:\r\n",
 		},
+		{ // 13
+			Input:  "URI:http://example.com\r\nDURATION:PT1H\r\nDURATION:PT2H\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "URI:http://example.com\r\nDURATION:PT1H\r\n",
+		},
+		{ // 14
+			Input:  "URI:http://example.com\r\nDURATION:T1H\r\nEND:VALARM",
+			Error:  ErrInvalidDuration,
+			Output: "URI:http://example.com\r\n",
+		},
 	})
 }
