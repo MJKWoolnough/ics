@@ -2971,5 +2971,15 @@ func TestAlarmURI(t *testing.T) {
 			Error:  ErrInvalidEnd,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
+		{ // 11
+			Input:  "URI:http://example.com\r\nURI:http://another.com\r\nREPEAT:1\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
+		{ // 12
+			Input:  "URI:http://a%:b@example.com\r\nREPEAT:1\r\nEND:VALARM",
+			Error:  url.EscapeError("%"),
+			Output: "URI:\r\n",
+		},
 	})
 }
