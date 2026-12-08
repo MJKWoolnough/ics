@@ -3081,5 +3081,19 @@ func TestAlarmURI(t *testing.T) {
 			},
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
+		{ // 32
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\n",
+		},
+		{ // 33
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nPROXIMITY:B\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\n",
+		},
+		{ // 34
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
 	})
 }
