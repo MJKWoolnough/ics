@@ -3095,5 +3095,23 @@ func TestAlarmURI(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
+		{ // 35
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nGEO-LOCATION:http://example.com\r\nEND:VALARM",
+			Error:  ErrRequirementNotMet,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nGEO-LOCATION:http://example.com\r\n",
+		},
+		{ // 36
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://example.com\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://example.com\r\n",
+		},
+		{ // 37
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://example.com\r\nGEO-LOCATION:http://another.com\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://example.com\r\nGEO-LOCATION:http://another.com\r\n",
+		},
+		{ // 38
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://a%:b@example.com\r\nEND:VALARM",
+			Error:  url.EscapeError("%"),
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\n",
+		},
 	})
 }
