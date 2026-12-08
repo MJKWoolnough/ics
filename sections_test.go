@@ -3046,5 +3046,22 @@ func TestAlarmURI(t *testing.T) {
 			Error:  ErrInvalidValue,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
+		{ // 26
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\n",
+		},
+		{ // 27
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nLAST-TRIGGERED:20250414T010203Z\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nLAST-TRIGGERED:20250414T010203Z\r\n",
+		},
+		{ // 28
+			Input: "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250443T010203Z\r\nEND:VALARM",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405Z",
+				Value:   "20250443T010203Z",
+				Message: ": day out of range",
+			},
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
 	})
 }
