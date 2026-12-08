@@ -3019,5 +3019,18 @@ func TestAlarmURI(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
+		{ // 20
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A\r\n",
+		},
+		{ // 21
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A\r\nALARM-AGENT:B\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A\r\nALARM-AGENT:B\r\n",
+		},
+		{ // 22
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
 	})
 }
