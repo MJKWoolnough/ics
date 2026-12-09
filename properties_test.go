@@ -102,5 +102,56 @@ func TestPropAttachment(t *testing.T) {
 			},
 			Error: ErrInvalidParam,
 		},
+		{ // 6
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "URI"},
+			},
+			Output: "ATTACH:http://example.com\r\n",
+		},
+		{ // 7
+			Value: "aHR0cDovL2V4YW1wbGUuY29tCg==",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+			},
+			Error: ErrInvalidValue,
+		},
+		{ // 8
+			Value: "aHR0cDovL2V4YW1wbGUuY29tCg==",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "BINARY"},
+			},
+			Error: ErrInvalidEncoding,
+		},
+		{ // 9
+			Value: "aHR0cDovL2V4YW1wbGUuY29tCg==",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "BINARY"},
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "URI"},
+			},
+			Error: ErrDuplicateParam,
+		},
+		{ // 10
+			Value: "aHR0cDovL2V4YW1wbGUuY29tCg==",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "BINARY"},
+				{Type: tokenParamName, Data: "ENCODING"},
+				{Type: tokenParamValue, Data: "BASE64"},
+			},
+			Output: "ATTACH;VALUE=BINARY;ENCODING=BASE64:aHR0cDovL2V4YW1wbGUuY29tCg==\r\n",
+		},
+		{ // 11
+			Value: "aHR0cDovL2V4YW1wbGUuY29tCg==",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "OTHER"},
+			},
+			Error: ErrInvalidValue,
+		},
 	})
 }
