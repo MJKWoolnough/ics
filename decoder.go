@@ -4,12 +4,19 @@ package ics // import "vimagination.zapto.org/ics"
 import (
 	"io"
 	"strings"
+
+	"vimagination.zapto.org/parser"
 )
 
 type section interface {
 	decode(tokeniser) error
 	encode(w writer)
 	valid() error
+}
+
+type prop interface {
+	decode([]parser.Token, string) error
+	encode(writer)
 }
 
 // Decode decodes an iCalendar object from the given reader.
