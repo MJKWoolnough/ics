@@ -42,3 +42,24 @@ func testProps[T any, PT interface {
 		}
 	}
 }
+
+func TestPropAction(t *testing.T) {
+	testProps[PropAction](t, []typeProps{
+		{
+			Value:  "AUDIO",
+			Output: "ACTION:AUDIO\r\n",
+		},
+		{
+			Value:  "DISPLAY",
+			Output: "ACTION:DISPLAY\r\n",
+		},
+		{
+			Value:  "EMAIL",
+			Output: "ACTION:EMAIL\r\n",
+		},
+		{
+			Value: "OTHER",
+			Error: ErrInvalidValue,
+		},
+	})
+}
