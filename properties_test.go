@@ -2,6 +2,7 @@ package ics
 
 import (
 	"errors"
+	"net/url"
 	"reflect"
 	"strings"
 	"testing"
@@ -60,6 +61,20 @@ func TestPropAction(t *testing.T) {
 		{
 			Value: "OTHER",
 			Error: ErrInvalidValue,
+		},
+	})
+}
+
+func TestPropAttachment(t *testing.T) {
+	testProps[PropAttachment](t, []typeProps{
+		{
+			Value:  "http://example.com",
+			Output: "ATTACH:http://example.com\r\n",
+		},
+		{
+			Value:  "http://a%:b@example.com",
+			Error:  url.EscapeError("%"),
+			Output: "ATTACH:http://example.com\r\n",
 		},
 	})
 }
