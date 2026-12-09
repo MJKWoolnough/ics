@@ -76,5 +76,31 @@ func TestPropAttachment(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "ATTACH:http://example.com\r\n",
 		},
+		{
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "FMTTYPE"},
+				{Type: tokenParamValue, Data: "A/B"},
+			},
+			Output: "ATTACH;FMTTYPE=A/B:http://example.com\r\n",
+		},
+		{
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "FMTTYPE"},
+				{Type: tokenParamValue, Data: "A/B"},
+				{Type: tokenParamName, Data: "FMTTYPE"},
+				{Type: tokenParamValue, Data: "C/D"},
+			},
+			Error: ErrDuplicateParam,
+		},
+		{
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "FMTTYPE"},
+				{Type: tokenParamValue, Data: "A"},
+			},
+			Error: ErrInvalidParam,
+		},
 	})
 }
