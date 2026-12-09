@@ -3113,5 +3113,19 @@ func TestAlarmURI(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\n",
 		},
+		{ // 39
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A\r\n",
+		},
+		{ // 40
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A\r\nRELATED-TO:B\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A\r\n",
+		},
+		{ // 41
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A;\r\nEND:VALARM",
+			Error:  ErrInvalidText,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
 	})
 }
