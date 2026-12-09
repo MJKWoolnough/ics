@@ -3127,5 +3127,19 @@ func TestAlarmURI(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
+		{ // 42
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\n",
+		},
+		{ // 43
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\nDEFAULT-ALARM:FALSE\r\nEND:VALARM",
+			Error:  ErrMultiple,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\n",
+		},
+		{ // 44
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:OTHER\r\nEND:VALARM",
+			Error:  ErrInvalidBoolean,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
 	})
 }
