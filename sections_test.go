@@ -2967,36 +2967,49 @@ func TestAlarmURI(t *testing.T) {
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
 		{ // 10
-			Input:  "URI:http://example.com\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\nEND:UNKNOW\r\nEND:VALARM",
-			Error:  ErrInvalidEnd,
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\n",
+			Error:  io.ErrUnexpectedEOF,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
 		{ // 11
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\nBEGIN:DEEP\r\nEND:DEEP\r\nEND:UNKNOWN\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
+		{ // 12
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\nBEGIN:DEEP\r\n",
+			Error:  io.ErrUnexpectedEOF,
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
+		{ // 13
+			Input:  "URI:http://example.com\r\nREPEAT:1\r\nBEGIN:UNKNOWN\r\nEND:UNKNOWN\r\nEND:VALARM",
+			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
+		},
+		{ // 14
 			Input:  "URI:http://example.com\r\nURI:http://another.com\r\nREPEAT:1\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 12
+		{ // 15
 			Input:  "URI:http://a%:b@example.com\r\nREPEAT:1\r\nEND:VALARM",
 			Error:  url.EscapeError("%"),
 			Output: "URI:\r\n",
 		},
-		{ // 13
+		{ // 16
 			Input:  "URI:http://example.com\r\nDURATION:PT1H\r\nDURATION:PT2H\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nDURATION:PT1H\r\n",
 		},
-		{ // 14
+		{ // 17
 			Input:  "URI:http://example.com\r\nDURATION:T1H\r\nEND:VALARM",
 			Error:  ErrInvalidDuration,
 			Output: "URI:http://example.com\r\n",
 		},
-		{ // 15
+		{ // 18
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nREPEAT:2\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 16
+		{ // 19
 			Input: "URI:http://example.com\r\nREPEAT:x\r\nEND:VALARM",
 			Error: &strconv.NumError{
 				Func: "ParseInt",
@@ -3005,56 +3018,56 @@ func TestAlarmURI(t *testing.T) {
 			},
 			Output: "URI:http://example.com\r\nREPEAT:\r\n",
 		},
-		{ // 17
+		{ // 20
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nUID:1\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nUID:1\r\n",
 		},
-		{ // 18
+		{ // 21
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nUID:1\r\nUID:2\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nUID:1\r\n",
 		},
-		{ // 19
+		{ // 22
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nUID:1;\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 20
+		{ // 23
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A\r\n",
 		},
-		{ // 21
+		{ // 24
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A\r\nALARM-AGENT:B\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A\r\nALARM-AGENT:B\r\n",
 		},
-		{ // 22
+		{ // 25
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nALARM-AGENT:A;\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 23
+		{ // 26
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nSTATUS:COMPLETED\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nSTATUS:COMPLETED\r\n",
 		},
-		{ // 24
+		{ // 27
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nSTATUS:COMPLETED\r\nSTATUS:ACTIVE\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nSTATUS:COMPLETED\r\n",
 		},
-		{ // 25
+		{ // 28
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nSTATUS:UNKNOWN\r\nEND:VALARM",
 			Error:  ErrInvalidValue,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 26
+		{ // 29
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\n",
 		},
-		{ // 27
+		{ // 30
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nLAST-TRIGGERED:20250414T010203Z\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250413T010203Z\r\nLAST-TRIGGERED:20250414T010203Z\r\n",
 		},
-		{ // 28
+		{ // 31
 			Input: "URI:http://example.com\r\nREPEAT:1\r\nLAST-TRIGGERED:20250443T010203Z\r\nEND:VALARM",
 			Error: &time.ParseError{
 				Layout:  "20060102T150405Z",
@@ -3063,16 +3076,16 @@ func TestAlarmURI(t *testing.T) {
 			},
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 29
+		{ // 32
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\n",
 		},
-		{ // 30
+		{ // 33
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\nACKNOWLEDGED:20250423T010203Z\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250413T010203Z\r\n",
 		},
-		{ // 31
+		{ // 34
 			Input: "URI:http://example.com\r\nREPEAT:1\r\nACKNOWLEDGED:20250443T010203Z\r\nEND:VALARM",
 			Error: &time.ParseError{
 				Layout:  "20060102T150405Z",
@@ -3081,62 +3094,62 @@ func TestAlarmURI(t *testing.T) {
 			},
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 32
+		{ // 35
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\n",
 		},
-		{ // 33
+		{ // 36
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nPROXIMITY:B\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\n",
 		},
-		{ // 34
+		{ // 37
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A;\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 35
+		{ // 38
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nGEO-LOCATION:http://example.com\r\nEND:VALARM",
 			Error:  ErrRequirementNotMet,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nGEO-LOCATION:http://example.com\r\n",
 		},
-		{ // 36
+		{ // 39
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://example.com\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://example.com\r\n",
 		},
-		{ // 37
+		{ // 40
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://example.com\r\nGEO-LOCATION:http://another.com\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://example.com\r\nGEO-LOCATION:http://another.com\r\n",
 		},
-		{ // 38
+		{ // 41
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\nGEO-LOCATION:http://a%:b@example.com\r\nEND:VALARM",
 			Error:  url.EscapeError("%"),
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nPROXIMITY:A\r\n",
 		},
-		{ // 39
+		{ // 42
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A\r\n",
 		},
-		{ // 40
+		{ // 43
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A\r\nRELATED-TO:B\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A\r\n",
 		},
-		{ // 41
+		{ // 44
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nRELATED-TO:A;\r\nEND:VALARM",
 			Error:  ErrInvalidText,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
 		},
-		{ // 42
+		{ // 45
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\nEND:VALARM",
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\n",
 		},
-		{ // 43
+		{ // 46
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\nDEFAULT-ALARM:FALSE\r\nEND:VALARM",
 			Error:  ErrMultiple,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:TRUE\r\n",
 		},
-		{ // 44
+		{ // 47
 			Input:  "URI:http://example.com\r\nREPEAT:1\r\nDEFAULT-ALARM:OTHER\r\nEND:VALARM",
 			Error:  ErrInvalidBoolean,
 			Output: "URI:http://example.com\r\nREPEAT:1\r\n",
