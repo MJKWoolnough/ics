@@ -46,19 +46,19 @@ func testProps[T any, PT interface {
 
 func TestPropAction(t *testing.T) {
 	testProps[PropAction](t, []typeProps{
-		{
+		{ // 1
 			Value:  "AUDIO",
 			Output: "ACTION:AUDIO\r\n",
 		},
-		{
+		{ // 2
 			Value:  "DISPLAY",
 			Output: "ACTION:DISPLAY\r\n",
 		},
-		{
+		{ // 3
 			Value:  "EMAIL",
 			Output: "ACTION:EMAIL\r\n",
 		},
-		{
+		{ // 4
 			Value: "OTHER",
 			Error: ErrInvalidValue,
 		},
@@ -67,16 +67,16 @@ func TestPropAction(t *testing.T) {
 
 func TestPropAttachment(t *testing.T) {
 	testProps[PropAttachment](t, []typeProps{
-		{
+		{ // 1
 			Value:  "http://example.com",
 			Output: "ATTACH:http://example.com\r\n",
 		},
-		{
+		{ // 2
 			Value:  "http://a%:b@example.com",
 			Error:  url.EscapeError("%"),
 			Output: "ATTACH:http://example.com\r\n",
 		},
-		{
+		{ // 3
 			Value: "http://example.com",
 			Params: []parser.Token{
 				{Type: tokenParamName, Data: "FMTTYPE"},
@@ -84,7 +84,7 @@ func TestPropAttachment(t *testing.T) {
 			},
 			Output: "ATTACH;FMTTYPE=A/B:http://example.com\r\n",
 		},
-		{
+		{ // 4
 			Value: "http://example.com",
 			Params: []parser.Token{
 				{Type: tokenParamName, Data: "FMTTYPE"},
@@ -94,7 +94,7 @@ func TestPropAttachment(t *testing.T) {
 			},
 			Error: ErrDuplicateParam,
 		},
-		{
+		{ // 5
 			Value: "http://example.com",
 			Params: []parser.Token{
 				{Type: tokenParamName, Data: "FMTTYPE"},
