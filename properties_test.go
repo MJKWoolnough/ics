@@ -1,0 +1,44 @@
+package ics
+
+import (
+	"errors"
+	"reflect"
+	"strings"
+	"testing"
+
+	"vimagination.zapto.org/parser"
+)
+
+type typeProps struct {
+	Value  string
+	Params []parser.Token
+	Error  error
+	Output string
+}
+
+func testProps[T any, PT interface {
+	*T
+	prop
+}](t *testing.T, tests []typeProps) {
+	for n, test := range tests {
+		var section PT = new(T)
+
+		if err := section.decode(test.Params, test.Value); !errors.Is(err, test.Error) {
+			if test.Error == nil {
+				t.Errorf("test %d: expecting nil error,  got %v", n+1, err)
+			} else if errv := reflect.New(reflect.TypeOf(test.Error)); !errors.As(err, errv.Interface()) || !reflect.DeepEqual(test.Error, errv.Elem().Interface().(error)) {
+				t.Errorf("test %d: expecting error %v, got %v", n+1, test.Error, err)
+			}
+		}
+
+		if test.Error == nil {
+			var buf strings.Builder
+
+			section.encode(&buf)
+
+			if out := buf.String(); out != test.Output {
+				t.Errorf("test %d: expecting output %q, got %q", n+1, test.Output, out)
+			}
+		}
+	}
+}
