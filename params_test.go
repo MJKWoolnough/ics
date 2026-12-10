@@ -173,7 +173,7 @@ func TestParamAlternativeRepresentation(t *testing.T) {
 				{Type: tokenParamQuotedValue, Data: "http://www.example.com"},
 			},
 			Param:  &ParamAlternativeRepresentation{*u},
-			Output: ";ALTREP=http://www.example.com",
+			Output: ";ALTREP=\"http://www.example.com\"",
 		},
 		{ // 4
 			Input: []parser.Token{
@@ -234,7 +234,7 @@ func TestParamDelegator(t *testing.T) {
 			Param: &ParamDelegator{
 				{*u1},
 			},
-			Output: ";DELEGATED-FROM=http://www.example.com",
+			Output: ";DELEGATED-FROM=\"http://www.example.com\"",
 		},
 		{ // 5
 			Input: []parser.Token{
@@ -251,7 +251,7 @@ func TestParamDelegator(t *testing.T) {
 				{*u1},
 				{*u2},
 			},
-			Output: ";DELEGATED-FROM=http://www.example.com,http://www.another.com",
+			Output: ";DELEGATED-FROM=\"http://www.example.com\",\"http://www.another.com\"",
 		},
 	})
 }
@@ -285,7 +285,7 @@ func TestParamDelagatee(t *testing.T) {
 			Param: &ParamDelagatee{
 				{*u1},
 			},
-			Output: ";DELEGATED-TO=http://www.example.com",
+			Output: ";DELEGATED-TO=\"http://www.example.com\"",
 		},
 		{ // 5
 			Input: []parser.Token{
@@ -302,7 +302,7 @@ func TestParamDelagatee(t *testing.T) {
 				{*u1},
 				{*u2},
 			},
-			Output: ";DELEGATED-TO=http://www.example.com,http://www.another.com",
+			Output: ";DELEGATED-TO=\"http://www.example.com\",\"http://www.another.com\"",
 		},
 	})
 }
@@ -594,7 +594,7 @@ func TestParamURI(t *testing.T) {
 				{Type: tokenParamQuotedValue, Data: "http://www.example.com"},
 			},
 			Param:  &ParamURI{*u},
-			Output: ";URI=http://www.example.com",
+			Output: ";URI=\"http://www.example.com\"",
 		},
 		{ // 4
 			Input: []parser.Token{
