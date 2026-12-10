@@ -175,5 +175,71 @@ func TestPropAttendee(t *testing.T) {
 			},
 			Output: "ATTENDEE:http://example.com\r\n",
 		},
+		{ // 4
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CUTYPE"},
+				{Type: tokenParamValue, Data: "INDIVIDUAL"},
+			},
+			Output: "ATTENDEE;CUTYPE=INDIVIDUAL:http://example.com\r\n",
+		},
+		{ // 5
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CUTYPE"},
+				{Type: tokenParamValue, Data: "INDIVIDUAL"},
+				{Type: tokenParamName, Data: "CUTYPE"},
+				{Type: tokenParamValue, Data: "GROUP"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ATTENDEE;CUTYPE=INDIVIDUAL:http://example.com\r\n",
+		},
+		{ // 6
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CUTYPE"},
+				{Type: tokenParamValue, Data: "INDIVIDUAL"},
+				{Type: tokenParamValue, Data: "GROUP"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ATTENDEE;http://example.com\r\n",
+		},
+		{ // 7
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "MEMBER"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+			},
+			Output: "ATTENDEE;MEMBER=\"a\":http://example.com\r\n",
+		},
+		{ // 8
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "MEMBER"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Output: "ATTENDEE;MEMBER=\"a\",\"b\":http://example.com\r\n",
+		},
+		{ // 9
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "MEMBER"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamName, Data: "MEMBER"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ATTENDEE;MEMBER=\"a\":http://example.com\r\n",
+		},
+		{ // 10
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "MEMBER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
 	})
 }
