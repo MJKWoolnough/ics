@@ -155,3 +155,25 @@ func TestPropAttachment(t *testing.T) {
 		},
 	})
 }
+
+func TestPropAttendee(t *testing.T) {
+	testProps[PropAttendee](t, []typeProps{
+		{ // 1
+			Value:  "http://example.com",
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
+		{ // 2
+			Value:  "http://a%:b@example.com",
+			Error:  url.EscapeError("%"),
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
+		{ // 3
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "KEY"},
+				{Type: tokenParamValue, Data: "VALUE"},
+			},
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
+	})
+}
