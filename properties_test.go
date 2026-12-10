@@ -328,5 +328,42 @@ func TestPropAttendee(t *testing.T) {
 			Error:  ErrInvalidParam,
 			Output: "ATTENDEE;http://example.com\r\n",
 		},
+		{ // 20
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DELEGATED-TO"},
+				{Type: tokenParamQuotedValue, Data: "http://delegate.com"},
+			},
+			Output: "ATTENDEE;DELEGATED-TO=\"http://delegate.com\":http://example.com\r\n",
+		},
+		{ // 21
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DELEGATED-TO"},
+				{Type: tokenParamQuotedValue, Data: "http://delegate.com"},
+				{Type: tokenParamQuotedValue, Data: "http://to.com"},
+			},
+			Output: "ATTENDEE;DELEGATED-TO=\"http://delegate.com\",\"http://to.com\":http://example.com\r\n",
+		},
+		{ // 22
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DELEGATED-TO"},
+				{Type: tokenParamQuotedValue, Data: "http://delegate.com"},
+				{Type: tokenParamName, Data: "DELEGATED-TO"},
+				{Type: tokenParamQuotedValue, Data: "http://to.com"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ATTENDEE;DELEGATED-TO=\"http://delegate.com\":http://example.com\r\n",
+		},
+		{ // 23
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DELEGATED-TO"},
+				{Type: tokenParamQuotedValue, Data: "http://a%:b@delegate.com"},
+			},
+			Error:  url.EscapeError("%"),
+			Output: "ATTENDEE;http://example.com\r\n",
+		},
 	})
 }
