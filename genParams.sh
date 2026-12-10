@@ -12,6 +12,7 @@ source "comments.sh";
 	echo "	\"errors\"";
 	echo "	\"fmt\"";
 	echo "	\"regexp\"";
+	echo "	\"strconv\"";
 	echo "	\"strings\"";
 	echo;
 	echo "	\"vimagination.zapto.org/parser\"";
@@ -266,7 +267,14 @@ source "comments.sh";
 			if [ ! -z "$vType" ]; then
 				echo "$indent	q := $vType($vName)";
 				echo;
-				echo "$indent	q.encode(w)";
+				if $doubleQuote; then
+					echo "$indent	var buf strings.Builder";
+					echo;
+					echo "$indent	q.encode(&buf)";
+					echo "$indent	w.WriteString(strconv.Quote(buf.String()))";
+				else
+					echo "$indent	q.encode(w)";
+				fi;
 			elif [ ${#choices[@]} -eq 1 ]; then
 				echo "$indent	w.WriteString(\"${choices[0]}\")";
 				freeChoice=true;
@@ -284,20 +292,18 @@ source "comments.sh";
 				fi;
 
 				echo "$indent	}";
+			elif $doubleQuote; then
+				echo "$indent	w.WriteString(\"\\\"\")";
+				echo "$indent	w.Write(encode6868(string($vName)))";
+				echo "$indent	w.WriteString(\"\\\"\")";
 			else
-				if $doubleQuote; then
-					echo "$indent	w.WriteString(\"\\\"\")";
-					echo "$indent	w.Write(encode6868(string($vName)))";
-					echo "$indent	w.WriteString(\"\\\"\")";
-				else
-					echo "$indent	if strings.ContainsAny(string($vName), nonsafeChars[32:]) {";
-					echo "$indent		w.WriteString(\"\\\"\")";
-					echo "$indent		w.Write(encode6868(string($vName)))";
-					echo "$indent		w.WriteString(\"\\\"\")";
-					echo "$indent	} else {";
-					echo "$indent		w.Write(encode6868(string($vName)))";
-					echo "$indent	}";
-				fi;
+				echo "$indent	if strings.ContainsAny(string($vName), nonsafeChars[32:]) {";
+				echo "$indent		w.WriteString(\"\\\"\")";
+				echo "$indent		w.Write(encode6868(string($vName)))";
+				echo "$indent		w.WriteString(\"\\\"\")";
+				echo "$indent	} else {";
+				echo "$indent		w.Write(encode6868(string($vName)))";
+				echo "$indent	}";
 			fi;
 
 			if $multiple; then
