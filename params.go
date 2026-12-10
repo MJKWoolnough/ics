@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"vimagination.zapto.org/parser"
@@ -43,7 +44,10 @@ func (t ParamAlternativeRepresentation) encode(w writer) {
 
 	q := URI(t)
 
-	q.encode(w)
+	var buf strings.Builder
+
+	q.encode(&buf)
+	w.WriteString(strconv.Quote(buf.String()))
 }
 
 func (t ParamAlternativeRepresentation) valid() error {
@@ -193,7 +197,10 @@ func (t ParamDelegator) encode(w writer) {
 
 		q := CalendarAddress(v)
 
-		q.encode(w)
+		var buf strings.Builder
+
+		q.encode(&buf)
+		w.WriteString(strconv.Quote(buf.String()))
 	}
 }
 
@@ -242,7 +249,10 @@ func (t ParamDelagatee) encode(w writer) {
 
 		q := CalendarAddress(v)
 
-		q.encode(w)
+		var buf strings.Builder
+
+		q.encode(&buf)
+		w.WriteString(strconv.Quote(buf.String()))
 	}
 }
 
@@ -1083,7 +1093,10 @@ func (t ParamURI) encode(w writer) {
 
 	q := URI(t)
 
-	q.encode(w)
+	var buf strings.Builder
+
+	q.encode(&buf)
+	w.WriteString(strconv.Quote(buf.String()))
 }
 
 func (t ParamURI) valid() error {
