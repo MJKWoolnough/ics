@@ -552,3 +552,17 @@ func TestPropCalendarScale(t *testing.T) {
 		},
 	})
 }
+
+func TestPropCategories(t *testing.T) {
+	testProps[PropCategories](t, []typeProps{
+		{ // 1
+			Value:  "text",
+			Output: "CATEGORIES:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "CALSCALE:\r\n",
+		},
+	})
+}
