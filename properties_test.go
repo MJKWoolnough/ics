@@ -538,3 +538,17 @@ func TestPropAttendee(t *testing.T) {
 		},
 	})
 }
+
+func TestPropCalendarScale(t *testing.T) {
+	testProps[PropCalendarScale](t, []typeProps{
+		{ // 1
+			Value:  "GREGORIAN",
+			Output: "CALSCALE:GREGORIAN\r\n",
+		},
+		{ // 2
+			Value:  "UNKNOWN",
+			Error:  ErrInvalidValue,
+			Output: "CALSCALE:\r\n",
+		},
+	})
+}
