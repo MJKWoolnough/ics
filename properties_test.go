@@ -402,5 +402,43 @@ func TestPropAttendee(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "ATTENDEE;http://example.com\r\n",
 		},
+		{ // 28
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+			},
+			Output: "ATTENDEE;SENT-BY=\"a\":http://example.com\r\n",
+		},
+		{ // 29
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
+		{ // 30
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ATTENDEE;SENT-BY=\"a\":http://example.com\r\n",
+		},
+		{ // 31
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
 	})
 }
