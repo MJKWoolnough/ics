@@ -12,7 +12,6 @@ source "comments.sh";
 	echo "	\"errors\"";
 	echo "	\"fmt\"";
 	echo "	\"regexp\"";
-	echo "	\"strconv\"";
 	echo "	\"strings\"";
 	echo;
 	echo "	\"vimagination.zapto.org/parser\"";
@@ -271,7 +270,9 @@ source "comments.sh";
 					echo "$indent	var buf strings.Builder";
 					echo;
 					echo "$indent	q.encode(&buf)";
-					echo "$indent	w.WriteString(strconv.Quote(buf.String()))";
+					echo "$indent	w.WriteString(\"\\\"\")";
+					echo "$indent	w.Write(encode6868(buf.String()))";
+					echo "$indent	w.WriteString(\"\\\"\")";
 				else
 					echo "$indent	q.encode(w)";
 				fi;
