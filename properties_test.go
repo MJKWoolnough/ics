@@ -440,5 +440,34 @@ func TestPropAttendee(t *testing.T) {
 			Error:  ErrInvalidParam,
 			Output: "ATTENDEE:http://example.com\r\n",
 		},
+		{ // 32
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CN"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "ATTENDEE;CN=a:http://example.com\r\n",
+		},
+		{ // 33
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CN"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
+		{ // 34
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CN"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamName, Data: "CN"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ATTENDEE;SENT-BY=\"a\":http://example.com\r\n",
+		},
 	})
 }
