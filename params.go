@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
-	"strconv"
 	"strings"
 
 	"vimagination.zapto.org/parser"
@@ -47,7 +46,9 @@ func (t ParamAlternativeRepresentation) encode(w writer) {
 	var buf strings.Builder
 
 	q.encode(&buf)
-	w.WriteString(strconv.Quote(buf.String()))
+	w.WriteString("\"")
+	w.Write(encode6868(buf.String()))
+	w.WriteString("\"")
 }
 
 func (t ParamAlternativeRepresentation) valid() error {
@@ -200,7 +201,9 @@ func (t ParamDelegator) encode(w writer) {
 		var buf strings.Builder
 
 		q.encode(&buf)
-		w.WriteString(strconv.Quote(buf.String()))
+		w.WriteString("\"")
+		w.Write(encode6868(buf.String()))
+		w.WriteString("\"")
 	}
 }
 
@@ -252,7 +255,9 @@ func (t ParamDelagatee) encode(w writer) {
 		var buf strings.Builder
 
 		q.encode(&buf)
-		w.WriteString(strconv.Quote(buf.String()))
+		w.WriteString("\"")
+		w.Write(encode6868(buf.String()))
+		w.WriteString("\"")
 	}
 }
 
@@ -1096,7 +1101,9 @@ func (t ParamURI) encode(w writer) {
 	var buf strings.Builder
 
 	q.encode(&buf)
-	w.WriteString(strconv.Quote(buf.String()))
+	w.WriteString("\"")
+	w.Write(encode6868(buf.String()))
+	w.WriteString("\"")
 }
 
 func (t ParamURI) valid() error {
