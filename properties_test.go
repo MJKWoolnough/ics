@@ -564,5 +564,34 @@ func TestPropCategories(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "CALSCALE:\r\n",
 		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "CATEGORIES;LANGUAGE=a:text\r\n",
+		},
+		{ // 4
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+				{Type: tokenParamValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "CATEGORIES:text\r\n",
+		},
+		{ // 5
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "CATEGORIES;LANGUAGE=a:text\r\n",
+		},
 	})
 }
