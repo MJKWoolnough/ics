@@ -469,5 +469,43 @@ func TestPropAttendee(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "ATTENDEE;SENT-BY=\"a\":http://example.com\r\n",
 		},
+		{ // 35
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+			},
+			Output: "ATTENDEE;DIR=\"a\":http://example.com\r\n",
+		},
+		{ // 36
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
+		{ // 37
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ATTENDEE;DIR=\"a\":http://example.com\r\n",
+		},
+		{ // 38
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ATTENDEE:http://example.com\r\n",
+		},
 	})
 }
