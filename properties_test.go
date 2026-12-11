@@ -593,5 +593,13 @@ func TestPropCategories(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "CATEGORIES;LANGUAGE=a:text\r\n",
 		},
+		{ // 6
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "CATEGORIES:text\r\n",
+		},
 	})
 }
