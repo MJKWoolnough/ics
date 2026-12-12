@@ -601,3 +601,7 @@ func TestPropCategories(t *testing.T) {
 		},
 	})
 }
+
+func TestPropClass(t *testing.T) {
+	testPropOptions[PropClass](t, "CLASS", "PUBLIC", "PRIVATE", "CONFIDENTIAL")
+}
