@@ -51,7 +51,24 @@ func testPropOptions[T any, PT interface {
 	var tests []typeProp
 
 	for _, opt := range opts {
-		tests = append(tests, typeProp{Value: opt, Output: prop + ":" + opt + "\r\n"})
+		for i := range 1 << len(opt) {
+			var sb strings.Builder
+
+			for n, c := range opt {
+				if c < 'A' || c > 'Z' {
+					sb.WriteByte(byte(c))
+
+					continue
+				}
+
+				if i&(1<<n) == 0 {
+					sb.WriteByte(byte(c) | 0x20)
+				} else {
+					sb.WriteByte(byte(c) & 0xDF)
+				}
+			}
+			tests = append(tests, typeProp{Value: sb.String(), Output: prop + ":" + opt + "\r\n"})
+		}
 	}
 
 	tests = append(tests, typeProp{Value: "xxOTHERxx", Error: ErrInvalidValue})
