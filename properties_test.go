@@ -44,25 +44,23 @@ func testProps[T any, PT interface {
 	}
 }
 
+func testPropOptions[T any, PT interface {
+	*T
+	prop
+}](t *testing.T, prop string, opts ...string) {
+	var tests []typeProps
+
+	for _, opt := range opts {
+		tests = append(tests, typeProps{Value: opt, Output: prop + ":" + opt + "\r\n"})
+	}
+
+	tests = append(tests, typeProps{Value: "xxOTHERxx", Error: ErrInvalidValue})
+
+	testProps[T, PT](t, tests)
+}
+
 func TestPropAction(t *testing.T) {
-	testProps[PropAction](t, []typeProps{
-		{ // 1
-			Value:  "AUDIO",
-			Output: "ACTION:AUDIO\r\n",
-		},
-		{ // 2
-			Value:  "DISPLAY",
-			Output: "ACTION:DISPLAY\r\n",
-		},
-		{ // 3
-			Value:  "EMAIL",
-			Output: "ACTION:EMAIL\r\n",
-		},
-		{ // 4
-			Value: "OTHER",
-			Error: ErrInvalidValue,
-		},
-	})
+	testPropOptions[PropAction](t, "ACTION", "AUDIO", "DISPLAY", "EMAIL")
 }
 
 func TestPropAttachment(t *testing.T) {
