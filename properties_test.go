@@ -622,3 +622,17 @@ func TestPropCategories(t *testing.T) {
 func TestPropClass(t *testing.T) {
 	testPropOptions[PropClass](t, "CLASS", "PUBLIC", "PRIVATE", "CONFIDENTIAL")
 }
+
+func TestPropComment(t *testing.T) {
+	testProps[PropComment](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "COMMENT:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "COMMENT:\r\n",
+		},
+	})
+}
