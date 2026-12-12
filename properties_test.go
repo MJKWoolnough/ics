@@ -10,7 +10,7 @@ import (
 	"vimagination.zapto.org/parser"
 )
 
-type typeProps struct {
+type typeProp struct {
 	Value  string
 	Params []parser.Token
 	Error  error
@@ -20,7 +20,7 @@ type typeProps struct {
 func testProps[T any, PT interface {
 	*T
 	prop
-}](t *testing.T, tests []typeProps) {
+}](t *testing.T, tests []typeProp) {
 	for n, test := range tests {
 		var section PT = new(T)
 
@@ -48,13 +48,13 @@ func testPropOptions[T any, PT interface {
 	*T
 	prop
 }](t *testing.T, prop string, opts ...string) {
-	var tests []typeProps
+	var tests []typeProp
 
 	for _, opt := range opts {
-		tests = append(tests, typeProps{Value: opt, Output: prop + ":" + opt + "\r\n"})
+		tests = append(tests, typeProp{Value: opt, Output: prop + ":" + opt + "\r\n"})
 	}
 
-	tests = append(tests, typeProps{Value: "xxOTHERxx", Error: ErrInvalidValue})
+	tests = append(tests, typeProp{Value: "xxOTHERxx", Error: ErrInvalidValue})
 
 	testProps[T, PT](t, tests)
 }
@@ -64,7 +64,7 @@ func TestPropAction(t *testing.T) {
 }
 
 func TestPropAttachment(t *testing.T) {
-	testProps[PropAttachment](t, []typeProps{
+	testProps[PropAttachment](t, []typeProp{
 		{ // 1
 			Value:  "http://example.com",
 			Output: "ATTACH:http://example.com\r\n",
@@ -155,7 +155,7 @@ func TestPropAttachment(t *testing.T) {
 }
 
 func TestPropAttendee(t *testing.T) {
-	testProps[PropAttendee](t, []typeProps{
+	testProps[PropAttendee](t, []typeProp{
 		{ // 1
 			Value:  "http://example.com",
 			Output: "ATTENDEE:http://example.com\r\n",
@@ -538,7 +538,7 @@ func TestPropAttendee(t *testing.T) {
 }
 
 func TestPropCalendarScale(t *testing.T) {
-	testProps[PropCalendarScale](t, []typeProps{
+	testProps[PropCalendarScale](t, []typeProp{
 		{ // 1
 			Value:  "GREGORIAN",
 			Output: "CALSCALE:GREGORIAN\r\n",
@@ -552,7 +552,7 @@ func TestPropCalendarScale(t *testing.T) {
 }
 
 func TestPropCategories(t *testing.T) {
-	testProps[PropCategories](t, []typeProps{
+	testProps[PropCategories](t, []typeProp{
 		{ // 1
 			Value:  "text",
 			Output: "CATEGORIES:text\r\n",
