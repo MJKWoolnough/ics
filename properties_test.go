@@ -701,5 +701,13 @@ func TestPropComment(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "COMMENT;LANGUAGE=a:text\r\n",
 		},
+		{ // 10
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "COMMENT:text\r\n",
+		},
 	})
 }
