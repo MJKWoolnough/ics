@@ -728,5 +728,13 @@ func TestPropCompleted(t *testing.T) {
 			},
 			Output: "COMPLETED:\r\n",
 		},
+		{ // 3
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "COMPLETED:20011225T131415\r\n",
+		},
 	})
 }
