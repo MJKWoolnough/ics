@@ -817,5 +817,13 @@ func TestPropContact(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "CONTACT;LANGUAGE=a:text\r\n",
 		},
+		{ // 10
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "CONTACT:text\r\n",
+		},
 	})
 }
