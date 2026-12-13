@@ -932,5 +932,13 @@ func TestPropDescription(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "DESCRIPTION;LANGUAGE=a:text\r\n",
 		},
+		{ // 10
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "DESCRIPTION:text\r\n",
+		},
 	})
 }
