@@ -738,3 +738,17 @@ func TestPropCompleted(t *testing.T) {
 		},
 	})
 }
+
+func TestPropContact(t *testing.T) {
+	testProps[PropContact](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "CONTACT:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "CONTACT:\r\n",
+		},
+	})
+}
