@@ -853,3 +853,17 @@ func TestPropCreated(t *testing.T) {
 		},
 	})
 }
+
+func TestPropDescription(t *testing.T) {
+	testProps[PropDescription](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "DESCRIPTION:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "DESCRIPTION:\r\n",
+		},
+	})
+}
