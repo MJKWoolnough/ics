@@ -27,7 +27,7 @@ func testProps[T any, PT interface {
 
 		if err := section.decode(test.Params, test.Value); !errors.Is(err, test.Error) {
 			if test.Error == nil {
-				t.Errorf("test %d: expecting nil error,  got %v", n+1, err)
+				t.Errorf("test %d: expecting nil error, got %v", n+1, err)
 			} else if errv := reflect.New(reflect.TypeOf(test.Error)); !errors.As(err, errv.Interface()) || !reflect.DeepEqual(test.Error, errv.Elem().Interface().(error)) {
 				t.Errorf("test %d: expecting error %v, got %v", n+1, test.Error, err)
 			}
