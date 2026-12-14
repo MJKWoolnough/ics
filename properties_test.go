@@ -1130,5 +1130,13 @@ func TestPropDateTimeStart(t *testing.T) {
 			Error:  ErrInvalidValue,
 			Output: "DTSTART:\r\n",
 		},
+		{ // 9
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "DTSTART:20011225T131415\r\n",
+		},
 	})
 }
