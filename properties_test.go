@@ -1248,3 +1248,21 @@ func TestPropDuration(t *testing.T) {
 		},
 	})
 }
+
+func TestPropExceptionDateTime(t *testing.T) {
+	testProps[PropExceptionDateTime](t, []typeProp{
+		{ // 1
+			Value:  "20011225T131415",
+			Output: "EXDATE:20011225T131415\r\n",
+		},
+		{ // 2
+			Value: "20011240T131415",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405",
+				Value:   "20011240T131415",
+				Message: ": day out of range",
+			},
+			Output: "EXDATE:\r\n",
+		},
+	})
+}
