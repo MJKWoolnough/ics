@@ -1334,3 +1334,17 @@ func TestPropExceptionDateTime(t *testing.T) {
 		},
 	})
 }
+
+func TestPropFreeBusy(t *testing.T) {
+	testProps[PropFreeBusy](t, []typeProp{
+		{ // 1
+			Value:  "19970101T180000Z/19970102T070000Z",
+			Output: "FREEBUSY:19970101T180000Z/19970102T070000Z\r\n",
+		},
+		{ // 2
+			Value:  "19970101T180000Z",
+			Error:  ErrInvalidPeriod,
+			Output: "FREEBUSY:\r\n",
+		},
+	})
+}
