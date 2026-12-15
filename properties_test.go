@@ -1346,5 +1346,34 @@ func TestPropFreeBusy(t *testing.T) {
 			Error:  ErrInvalidPeriod,
 			Output: "FREEBUSY:\r\n",
 		},
+		{ // 3
+			Value: "19970101T180000Z/19970102T070000Z",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "FBTYPE"},
+				{Type: tokenParamValue, Data: "FREE"},
+			},
+			Output: "FREEBUSY;FBTYPE=FREE:19970101T180000Z/19970102T070000Z\r\n",
+		},
+		{ // 4
+			Value: "19970101T180000Z/19970102T070000Z",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "FBTYPE"},
+				{Type: tokenParamValue, Data: "FREE"},
+				{Type: tokenParamValue, Data: "BUSY"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "FREEBUSY:19970101T180000Z/19970102T070000Z\r\n",
+		},
+		{ // 5
+			Value: "19970101T180000Z/19970102T070000Z",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "FBTYPE"},
+				{Type: tokenParamValue, Data: "FREE"},
+				{Type: tokenParamName, Data: "FBTYPE"},
+				{Type: tokenParamValue, Data: "BUSY"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "FREEBUSY:19970101T180000Z/19970102T070000Z\r\n",
+		},
 	})
 }
