@@ -1433,3 +1433,17 @@ func TestPropLastModified(t *testing.T) {
 		},
 	})
 }
+
+func TestPropLocation(t *testing.T) {
+	testProps[PropLocation](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "LOCATION:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "LOCATION:\r\n",
+		},
+	})
+}
