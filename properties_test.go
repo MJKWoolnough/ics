@@ -1375,5 +1375,13 @@ func TestPropFreeBusy(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "FREEBUSY:19970101T180000Z/19970102T070000Z\r\n",
 		},
+		{ // 6
+			Value: "19970101T180000Z/19970102T070000Z",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "FREEBUSY:19970101T180000Z/19970102T070000Z\r\n",
+		},
 	})
 }
