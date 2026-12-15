@@ -1385,3 +1385,25 @@ func TestPropFreeBusy(t *testing.T) {
 		},
 	})
 }
+
+func TestPropGeo(t *testing.T) {
+	testProps[PropGeo](t, []typeProp{
+		{ // 1
+			Value:  "1;2",
+			Output: "GEO:1;2\r\n",
+		},
+		{ // 2
+			Value:  "1",
+			Error:  ErrInvalidTFloat,
+			Output: "GEO:\r\n",
+		},
+		{ // 3
+			Value: "1;2",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "GEO:1;2\r\n",
+		},
+	})
+}
