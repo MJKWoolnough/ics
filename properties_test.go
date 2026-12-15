@@ -1216,5 +1216,35 @@ func TestPropDue(t *testing.T) {
 			Error:  ErrInvalidValue,
 			Output: "DUE:\r\n",
 		},
+		{ // 9
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "DUE:20011225T131415\r\n",
+		},
+	})
+}
+
+func TestPropDuration(t *testing.T) {
+	testProps[PropDuration](t, []typeProp{
+		{ // 1
+			Value:  "P1W",
+			Output: "DURATION:P1W\r\n",
+		},
+		{ // 2
+			Value:  "PT2W3M4S",
+			Error:  ErrInvalidDuration,
+			Output: "DURATION:\r\n",
+		},
+		{ // 3
+			Value: "P1W",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "DURATION:P1W\r\n",
+		},
 	})
 }
