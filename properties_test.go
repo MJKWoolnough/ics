@@ -1407,3 +1407,29 @@ func TestPropGeo(t *testing.T) {
 		},
 	})
 }
+
+func TestPropLastModified(t *testing.T) {
+	testProps[PropLastModified](t, []typeProp{
+		{ // 1
+			Value:  "20011225T131415",
+			Output: "LAST-MODIFIED:20011225T131415\r\n",
+		},
+		{ // 2
+			Value: "20011240T131415",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405",
+				Value:   "20011240T131415",
+				Message: ": day out of range",
+			},
+			Output: "LAST-MODIFIED:\r\n",
+		},
+		{ // 3
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "LAST-MODIFIED:20011225T131415\r\n",
+		},
+	})
+}
