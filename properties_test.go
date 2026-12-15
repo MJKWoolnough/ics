@@ -1324,5 +1324,13 @@ func TestPropExceptionDateTime(t *testing.T) {
 			Error:  ErrInvalidValue,
 			Output: "EXDATE:\r\n",
 		},
+		{ // 9
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "EXDATE:20011225T131415\r\n",
+		},
 	})
 }
