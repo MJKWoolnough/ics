@@ -1483,5 +1483,34 @@ func TestPropLocation(t *testing.T) {
 			Error:  ErrInvalidParam,
 			Output: "LOCATION:text\r\n",
 		},
+		{ // 7
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "LOCATION;LANGUAGE=a:text\r\n",
+		},
+		{ // 8
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+				{Type: tokenParamValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "LOCATION:text\r\n",
+		},
+		{ // 9
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "LOCATION;LANGUAGE=a:text\r\n",
+		},
 	})
 }
