@@ -1445,5 +1445,43 @@ func TestPropLocation(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "LOCATION:\r\n",
 		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "ALTREP"},
+				{Type: tokenParamQuotedValue, Data: "http://example.com"},
+			},
+			Output: "LOCATION;ALTREP=\"http://example.com\":text\r\n",
+		},
+		{ // 4
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "ALTREP"},
+				{Type: tokenParamQuotedValue, Data: "http://example.com"},
+				{Type: tokenParamQuotedValue, Data: "http://another.com"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "LOCATION;ALTREP=\"http://example.com\":text\r\n",
+		},
+		{ // 5
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "ALTREP"},
+				{Type: tokenParamQuotedValue, Data: "http://example.com"},
+				{Type: tokenParamName, Data: "ALTREP"},
+				{Type: tokenParamQuotedValue, Data: "http://another.com"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "LOCATION;ALTREP=\"http://example.com\":text\r\n",
+		},
+		{ // 6
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "ALTREP"},
+				{Type: tokenParamValue, Data: "http://example.com"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "LOCATION:text\r\n",
+		},
 	})
 }
