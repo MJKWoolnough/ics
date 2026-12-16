@@ -1544,3 +1544,17 @@ func TestPropMethod(t *testing.T) {
 		},
 	})
 }
+
+func TestPropOrganizer(t *testing.T) {
+	testProps[PropOrganizer](t, []typeProp{
+		{ // 1
+			Value:  "http://example.com",
+			Output: "ORGANIZER:http://example.com\r\n",
+		},
+		{ // 2
+			Value:  "http://a%:b@example.com",
+			Error:  url.EscapeError("%"),
+			Output: "ORGANIZER:http://example.com\r\n",
+		},
+	})
+}
