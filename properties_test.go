@@ -1623,5 +1623,43 @@ func TestPropOrganizer(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "ORGANIZER;SENT-BY=\"a\":http://example.com\r\n",
 		},
+		{ // 10
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+			},
+			Output: "ORGANIZER;DIR=\"a\":http://example.com\r\n",
+		},
+		{ // 11
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ORGANIZER:http://example.com\r\n",
+		},
+		{ // 12
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ORGANIZER;DIR=\"a\":http://example.com\r\n",
+		},
+		{ // 13
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "DIR"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ORGANIZER:http://example.com\r\n",
+		},
 	})
 }
