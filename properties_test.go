@@ -1522,3 +1522,25 @@ func TestPropLocation(t *testing.T) {
 		},
 	})
 }
+
+func TestPropMethod(t *testing.T) {
+	testProps[PropMethod](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "METHOD:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "METHOD:\r\n",
+		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "METHOD:text\r\n",
+		},
+	})
+}
