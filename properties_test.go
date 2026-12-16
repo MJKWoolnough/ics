@@ -1594,5 +1594,34 @@ func TestPropOrganizer(t *testing.T) {
 			Error:  ErrInvalidParam,
 			Output: "ORGANIZER:http://example.com\r\n",
 		},
+		{ // 7
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CN"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "ORGANIZER;CN=a:http://example.com\r\n",
+		},
+		{ // 8
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CN"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ORGANIZER:http://example.com\r\n",
+		},
+		{ // 9
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "CN"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamName, Data: "CN"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ORGANIZER;SENT-BY=\"a\":http://example.com\r\n",
+		},
 	})
 }
