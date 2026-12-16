@@ -1556,5 +1556,43 @@ func TestPropOrganizer(t *testing.T) {
 			Error:  url.EscapeError("%"),
 			Output: "ORGANIZER:http://example.com\r\n",
 		},
+		{ // 3
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+			},
+			Output: "ORGANIZER;SENT-BY=\"a\":http://example.com\r\n",
+		},
+		{ // 4
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ORGANIZER:http://example.com\r\n",
+		},
+		{ // 5
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamQuotedValue, Data: "a"},
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamQuotedValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ORGANIZER;SENT-BY=\"a\":http://example.com\r\n",
+		},
+		{ // 6
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "SENT-BY"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ORGANIZER:http://example.com\r\n",
+		},
 	})
 }
