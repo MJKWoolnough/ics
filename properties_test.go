@@ -1878,3 +1878,21 @@ func TestPropRecurrenceDateTimes(t *testing.T) {
 		},
 	})
 }
+
+func TestPropRecurrenceID(t *testing.T) {
+	testProps[PropRecurrenceID](t, []typeProp{
+		{ // 1
+			Value:  "20011225T131415",
+			Output: "RECURRENCE-ID:20011225T131415\r\n",
+		},
+		{ // 2
+			Value: "20011240T131415",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405",
+				Value:   "20011240T131415",
+				Message: ": day out of range",
+			},
+			Output: "RECURRENCE-ID:\r\n",
+		},
+	})
+}
