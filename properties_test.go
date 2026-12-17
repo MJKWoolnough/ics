@@ -1791,5 +1791,82 @@ func TestPropRecurrenceDateTimes(t *testing.T) {
 			},
 			Output: "RDATE:\r\n",
 		},
+		{ // 3
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE-TIME"},
+			},
+			Output: "RDATE:20011225T131415\r\n",
+		},
+		{ // 4
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE-TIME"},
+				{Type: tokenParamValue, Data: "DATE"},
+			},
+			Error:  ErrInvalidValue,
+			Output: "RDATE:\r\n",
+		},
+		{ // 5
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE-TIME"},
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "RDATE:\r\n",
+		},
+		{ // 6
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE"},
+			},
+			Error: &time.ParseError{
+				Layout:    "20060102",
+				Value:     "20011225T131415",
+				ValueElem: "T131415",
+				Message:   ": extra text: \"T131415\"",
+			},
+			Output: "RDATE:\r\n",
+		},
+		{ // 7
+			Value: "19970101T180000Z/PT5H30M",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "PERIOD"},
+			},
+			Output: "RDATE;VALUE=PERIOD:19970101T180000Z/PT5H30M\r\n",
+		},
+		{ // 8
+			Value: "19970101T180000Z",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "PERIOD"},
+			},
+			Error:  ErrInvalidPeriod,
+			Output: "RDATE:\r\n",
+		},
+		{ // 9
+			Value: "20011225",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE"},
+			},
+			Output: "RDATE;VALUE=DATE:20011225\r\n",
+		},
+		{ // 10
+			Value: "20011225",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "UNKNOWN"},
+			},
+			Error:  ErrInvalidValue,
+			Output: "RDATE:\r\n",
+		},
 	})
 }
