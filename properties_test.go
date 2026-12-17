@@ -1982,5 +1982,13 @@ func TestPropRecurrenceID(t *testing.T) {
 			Error:  ErrInvalidValue,
 			Output: "RECURRENCE-ID:\r\n",
 		},
+		{ // 12
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "RECURRENCE-ID:20011225T131415\r\n",
+		},
 	})
 }
