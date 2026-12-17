@@ -1868,5 +1868,13 @@ func TestPropRecurrenceDateTimes(t *testing.T) {
 			Error:  ErrInvalidValue,
 			Output: "RDATE:\r\n",
 		},
+		{ // 11
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "RDATE:20011225T131415\r\n",
+		},
 	})
 }
