@@ -1753,3 +1753,25 @@ func TestPropPriority(t *testing.T) {
 		},
 	})
 }
+
+func TestPropProductID(t *testing.T) {
+	testProps[PropProductID](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "PRODID:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "PRODID:\r\n",
+		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "PRODID:text\r\n",
+		},
+	})
+}
