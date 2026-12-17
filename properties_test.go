@@ -1894,5 +1894,33 @@ func TestPropRecurrenceID(t *testing.T) {
 			},
 			Output: "RECURRENCE-ID:\r\n",
 		},
+		{ // 3
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "RANGE"},
+				{Type: tokenParamValue, Data: "THISANDFUTURE"},
+			},
+			Output: "RECURRENCE-ID;RANGE=THISANDFUTURE:20011225T131415\r\n",
+		},
+		{ // 4
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "RANGE"},
+				{Type: tokenParamValue, Data: "ANYTHING-ELSE"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "RECURRENCE-ID:\r\n",
+		},
+		{ // 5
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "RANGE"},
+				{Type: tokenParamValue, Data: "THISANDFUTURE"},
+				{Type: tokenParamName, Data: "RANGE"},
+				{Type: tokenParamValue, Data: "THISANDFUTURE"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "RECURRENCE-ID:\r\n",
+		},
 	})
 }
