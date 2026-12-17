@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/url"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -1697,6 +1698,32 @@ func TestPropOrganizer(t *testing.T) {
 				{Type: tokenParamValue, Data: "a"},
 			},
 			Output: "ORGANIZER:http://example.com\r\n",
+		},
+	})
+}
+
+func TestPropPercentComplete(t *testing.T) {
+	testProps[PropPercentComplete](t, []typeProp{
+		{ // 1
+			Value:  "1",
+			Output: "PERCENT-COMPLETE:1\r\n",
+		},
+		{ // 2
+			Value: "x",
+			Error: &strconv.NumError{
+				Func: "ParseInt",
+				Num:  "x",
+				Err:  strconv.ErrSyntax,
+			},
+			Output: "PERCENT-COMPLETE:\r\n",
+		},
+		{ // 3
+			Value: "1",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "PERCENT-COMPLETE:1\r\n",
 		},
 	})
 }
