@@ -2069,3 +2069,25 @@ func TestPropRepeat(t *testing.T) {
 		},
 	})
 }
+
+func TestPropRequestStatus(t *testing.T) {
+	testProps[PropRequestStatus](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "REQUEST-STATUS:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "REQUEST-STATUS:\r\n",
+		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "REQUEST-STATUS:text\r\n",
+		},
+	})
+}
