@@ -2004,5 +2004,34 @@ func TestPropRelatedTo(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "RELATED-TO:\r\n",
 		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "RELTYPE"},
+				{Type: tokenParamValue, Data: "PARENT"},
+			},
+			Output: "RELATED-TO;RELTYPE=PARENT:text\r\n",
+		},
+		{ // 4
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "RELTYPE"},
+				{Type: tokenParamValue, Data: "PARENT"},
+				{Type: tokenParamValue, Data: "CHILD"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "RELATED-TO:\r\n",
+		},
+		{ // 5
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "RELTYPE"},
+				{Type: tokenParamValue, Data: "PARENT"},
+				{Type: tokenParamName, Data: "RELTYPE"},
+				{Type: tokenParamValue, Data: "CHILD"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "RELATED-TO:\r\n",
+		},
 	})
 }
