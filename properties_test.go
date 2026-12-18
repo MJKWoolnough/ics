@@ -2033,5 +2033,13 @@ func TestPropRelatedTo(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "RELATED-TO:\r\n",
 		},
+		{ // 6
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "RELATED-TO:text\r\n",
+		},
 	})
 }
