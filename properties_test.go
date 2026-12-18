@@ -2043,3 +2043,29 @@ func TestPropRelatedTo(t *testing.T) {
 		},
 	})
 }
+
+func TestPropRepeat(t *testing.T) {
+	testProps[PropRepeat](t, []typeProp{
+		{ // 1
+			Value:  "1",
+			Output: "REPEAT:1\r\n",
+		},
+		{ // 2
+			Value: "x",
+			Error: &strconv.NumError{
+				Func: "ParseInt",
+				Num:  "x",
+				Err:  strconv.ErrSyntax,
+			},
+			Output: "REPEAT:0\r\n",
+		},
+		{ // 3
+			Value: "1",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "REPEAT:1\r\n",
+		},
+	})
+}
