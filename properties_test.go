@@ -1992,3 +1992,17 @@ func TestPropRecurrenceID(t *testing.T) {
 		},
 	})
 }
+
+func TestPropRelatedTo(t *testing.T) {
+	testProps[PropRelatedTo](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "RELATED-TO:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "RELATED-TO:\r\n",
+		},
+	})
+}
