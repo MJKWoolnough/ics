@@ -2170,5 +2170,13 @@ func TestPropResources(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "RESOURCES;LANGUAGE=a:text\r\n",
 		},
+		{ // 10
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "RESOURCES:text\r\n",
+		},
 	})
 }
