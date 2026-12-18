@@ -2091,3 +2091,17 @@ func TestPropRequestStatus(t *testing.T) {
 		},
 	})
 }
+
+func TestPropResources(t *testing.T) {
+	testProps[PropResources](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "RESOURCES:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "RESOURCES:\r\n",
+		},
+	})
+}
