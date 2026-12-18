@@ -636,7 +636,7 @@ type Recur struct {
 func (r *Recur) decode(params map[string]string, data string) error {
 	var freq bool
 
-	for _, rule := range strings.Split(data, ";") {
+	for rule := range strings.SplitSeq(data, ";") {
 		parts := strings.SplitN(rule, "=", 2)
 
 		if len(parts) != 2 {
