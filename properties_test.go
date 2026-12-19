@@ -2311,5 +2311,13 @@ func TestPropSummary(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "SUMMARY;LANGUAGE=a:text\r\n",
 		},
+		{ // 10
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "SUMMARY:text\r\n",
+		},
 	})
 }
