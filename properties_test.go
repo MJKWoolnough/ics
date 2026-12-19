@@ -2228,3 +2228,7 @@ func TestPropSequence(t *testing.T) {
 		},
 	})
 }
+
+func TestPropStatus(t *testing.T) {
+	testPropOptions[PropStatus](t, "STATUS", "TENTATIVE", "CONFIRMED", "CANCELLED", "NEEDS-ACTION", "COMPLETED", "IN-PROCESS", "DRAFT", "FINAL")
+}
