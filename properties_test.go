@@ -2202,3 +2202,29 @@ func TestPropRecurrenceRule(t *testing.T) {
 		},
 	})
 }
+
+func TestPropSequence(t *testing.T) {
+	testProps[PropSequence](t, []typeProp{
+		{ // 1
+			Value:  "1",
+			Output: "SEQUENCE:1\r\n",
+		},
+		{ // 2
+			Value: "x",
+			Error: &strconv.NumError{
+				Func: "ParseInt",
+				Num:  "x",
+				Err:  strconv.ErrSyntax,
+			},
+			Output: "SEQUENCE:0\r\n",
+		},
+		{ // 3
+			Value: "1",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "SEQUENCE:1\r\n",
+		},
+	})
+}
