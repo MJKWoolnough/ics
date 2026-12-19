@@ -2232,3 +2232,17 @@ func TestPropSequence(t *testing.T) {
 func TestPropStatus(t *testing.T) {
 	testPropOptions[PropStatus](t, "STATUS", "TENTATIVE", "CONFIRMED", "CANCELLED", "NEEDS-ACTION", "COMPLETED", "IN-PROCESS", "DRAFT", "FINAL")
 }
+
+func TestPropSummary(t *testing.T) {
+	testProps[PropSummary](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "SUMMARY:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "SUMMARY:\r\n",
+		},
+	})
+}
