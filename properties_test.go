@@ -2337,5 +2337,72 @@ func TestPropTrigger(t *testing.T) {
 			Error:  ErrInvalidDuration,
 			Output: "TRIGGER:\r\n",
 		},
+		{ // 3
+			Value: "P1W",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DURATION"},
+			},
+			Output: "TRIGGER:P1W\r\n",
+		},
+		{ // 4
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE-TIME"},
+			},
+			Output: "TRIGGER;VALUE=DATE-TIME:20011225T131415\r\n",
+		},
+		{ // 5
+			Value: "P1W",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE-TIME"},
+				{Type: tokenParamValue, Data: "DURATION"},
+			},
+			Error:  ErrInvalidValue,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 6
+			Value: "P1W",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE-TIME"},
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DURATION"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 7
+			Value: "20011240T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE-TIME"},
+			},
+			Error: &time.ParseError{
+				Layout:  "20060102T150405",
+				Value:   "20011240T131415",
+				Message: ": day out of range",
+			},
+			Output: "TRIGGER:\r\n",
+		},
+		{ // 8
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "DATE-TIME"},
+			},
+			Output: "TRIGGER;VALUE=DATE-TIME:20011225T131415\r\n",
+		},
+		{ // 9
+			Value: "P1W",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "VALUE"},
+				{Type: tokenParamValue, Data: "UNKNOWN"},
+			},
+			Error:  ErrInvalidValue,
+			Output: "TRIGGER:\r\n",
+		},
 	})
 }
