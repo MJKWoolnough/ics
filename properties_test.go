@@ -2180,3 +2180,25 @@ func TestPropResources(t *testing.T) {
 		},
 	})
 }
+
+func TestPropRecurrenceRule(t *testing.T) {
+	testProps[PropRecurrenceRule](t, []typeProp{
+		{ // 1
+			Value:  "FREQ=SECONDLY",
+			Output: "RRULE:FREQ=SECONDLY\r\n",
+		},
+		{ // 2
+			Value:  "",
+			Error:  ErrInvalidRecur,
+			Output: "RRULE:\r\n",
+		},
+		{ // 3
+			Value: "FREQ=SECONDLY",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "RRULE:FREQ=SECONDLY\r\n",
+		},
+	})
+}
