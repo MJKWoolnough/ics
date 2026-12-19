@@ -2325,3 +2325,17 @@ func TestPropSummary(t *testing.T) {
 func TestPropTimeTransparency(t *testing.T) {
 	testPropOptions[PropTimeTransparency](t, "TRANSP", "OPAQUE", "TRANSPARENT")
 }
+
+func TestPropTrigger(t *testing.T) {
+	testProps[PropTrigger](t, []typeProp{
+		{ // 1
+			Value:  "P1W",
+			Output: "TRIGGER:P1W\r\n",
+		},
+		{ // 2
+			Value:  "PT2W3M4S",
+			Error:  ErrInvalidDuration,
+			Output: "TRIGGER:\r\n",
+		},
+	})
+}
