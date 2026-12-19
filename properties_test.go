@@ -2321,3 +2321,7 @@ func TestPropSummary(t *testing.T) {
 		},
 	})
 }
+
+func TestPropTimeTransparency(t *testing.T) {
+	testPropOptions[PropTimeTransparency](t, "TRANSP", "OPAQUE", "TRANSPARENT")
+}
