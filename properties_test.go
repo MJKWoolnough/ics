@@ -2448,5 +2448,34 @@ func TestPropTimezoneName(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "TZNAME:\r\n",
 		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "TZNAME;LANGUAGE=a:text\r\n",
+		},
+		{ // 4
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+				{Type: tokenParamValue, Data: "b"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "TZNAME:text\r\n",
+		},
+		{ // 5
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "a"},
+				{Type: tokenParamName, Data: "LANGUAGE"},
+				{Type: tokenParamValue, Data: "b"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "TZNAME;LANGUAGE=a:text\r\n",
+		},
 	})
 }
