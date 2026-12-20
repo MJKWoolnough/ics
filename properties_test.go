@@ -2597,3 +2597,25 @@ func TestPropURL(t *testing.T) {
 		},
 	})
 }
+
+func TestPropURI(t *testing.T) {
+	testProps[PropURI](t, []typeProp{
+		{ // 1
+			Value:  "http://example.com",
+			Output: "URI:http://example.com\r\n",
+		},
+		{ // 2
+			Value:  "http://a%:b@example.com",
+			Error:  url.EscapeError("%"),
+			Output: "URI:http://example.com\r\n",
+		},
+		{ // 3
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "URI:http://example.com\r\n",
+		},
+	})
+}
