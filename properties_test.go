@@ -2404,5 +2404,35 @@ func TestPropTrigger(t *testing.T) {
 			Error:  ErrInvalidValue,
 			Output: "TRIGGER:\r\n",
 		},
+		{ // 10
+			Value: "P1W",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "TRIGGER:P1W\r\n",
+		},
+	})
+}
+
+func TestPropTimezoneID(t *testing.T) {
+	testProps[PropTimezoneID](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "TZID:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "TZID:\r\n",
+		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "TZID:text\r\n",
+		},
 	})
 }
