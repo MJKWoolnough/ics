@@ -2436,3 +2436,17 @@ func TestPropTimezoneID(t *testing.T) {
 		},
 	})
 }
+
+func TestPropTimezoneName(t *testing.T) {
+	testProps[PropTimezoneName](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "TZNAME:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "TZNAME:\r\n",
+		},
+	})
+}
