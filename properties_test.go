@@ -2575,3 +2575,25 @@ func TestPropUID(t *testing.T) {
 		},
 	})
 }
+
+func TestPropURL(t *testing.T) {
+	testProps[PropURL](t, []typeProp{
+		{ // 1
+			Value:  "http://example.com",
+			Output: "URL:http://example.com\r\n",
+		},
+		{ // 2
+			Value:  "http://a%:b@example.com",
+			Error:  url.EscapeError("%"),
+			Output: "URL:http://example.com\r\n",
+		},
+		{ // 3
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "URL:http://example.com\r\n",
+		},
+	})
+}
