@@ -2553,3 +2553,25 @@ func TestPropTimezoneURL(t *testing.T) {
 		},
 	})
 }
+
+func TestPropUID(t *testing.T) {
+	testProps[PropUID](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "UID:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "UID:\r\n",
+		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "UID:text\r\n",
+		},
+	})
+}
