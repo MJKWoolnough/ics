@@ -2747,3 +2747,7 @@ func TestPropAlarmAgent(t *testing.T) {
 		},
 	})
 }
+
+func TestPropAlarmStatus(t *testing.T) {
+	testPropOptions[PropAlarmStatus](t, "STATUS", "ACTIVE", "CANCELLED", "COMPLETED")
+}
