@@ -2737,5 +2737,13 @@ func TestPropAlarmAgent(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "ALARM-AGENT;AGENT-ID=\"myID\":text\r\n",
 		},
+		{ // 12
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "ALARM-AGENT:text\r\n",
+		},
 	})
 }
