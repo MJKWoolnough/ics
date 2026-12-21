@@ -2803,3 +2803,25 @@ func TestPropAcknowledged(t *testing.T) {
 		},
 	})
 }
+
+func TestPropProximity(t *testing.T) {
+	testProps[PropProximity](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "PROXIMITY:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "PROXIMITY:\r\n",
+		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "PROXIMITY:text\r\n",
+		},
+	})
+}
