@@ -2619,3 +2619,25 @@ func TestPropURI(t *testing.T) {
 		},
 	})
 }
+
+func TestPropVersion(t *testing.T) {
+	testProps[PropVersion](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "VERSION:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "VERSION:\r\n",
+		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "VERSION:text\r\n",
+		},
+	})
+}
