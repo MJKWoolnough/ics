@@ -2751,3 +2751,29 @@ func TestPropAlarmAgent(t *testing.T) {
 func TestPropAlarmStatus(t *testing.T) {
 	testPropOptions[PropAlarmStatus](t, "STATUS", "ACTIVE", "CANCELLED", "COMPLETED")
 }
+
+func TestPropLastTriggered(t *testing.T) {
+	testProps[PropLastTriggered](t, []typeProp{
+		{ // 1
+			Value:  "20011225T131415",
+			Output: "LAST-TRIGGERED:20011225T131415\r\n",
+		},
+		{ // 2
+			Value: "20011240T131415",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405",
+				Value:   "20011240T131415",
+				Message: ": day out of range",
+			},
+			Output: "LAST-TRIGGERED:\r\n",
+		},
+		{ // 3
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "LAST-TRIGGERED:20011225T131415\r\n",
+		},
+	})
+}
