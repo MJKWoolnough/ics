@@ -2777,3 +2777,29 @@ func TestPropLastTriggered(t *testing.T) {
 		},
 	})
 }
+
+func TestPropAcknowledged(t *testing.T) {
+	testProps[PropAcknowledged](t, []typeProp{
+		{ // 1
+			Value:  "20011225T131415",
+			Output: "ACKNOWLEDGED:20011225T131415\r\n",
+		},
+		{ // 2
+			Value: "20011240T131415",
+			Error: &time.ParseError{
+				Layout:  "20060102T150405",
+				Value:   "20011240T131415",
+				Message: ": day out of range",
+			},
+			Output: "ACKNOWLEDGED:\r\n",
+		},
+		{ // 3
+			Value: "20011225T131415",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "ACKNOWLEDGED:20011225T131415\r\n",
+		},
+	})
+}
