@@ -2681,5 +2681,33 @@ func TestPropAlarmAgent(t *testing.T) {
 			Error:  ErrDuplicateParam,
 			Output: "ALARM-AGENT;URI=\"http://example.com\":text\r\n",
 		},
+		{ // 6
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "ID"},
+				{Type: tokenParamQuotedValue, Data: "myID"},
+			},
+			Output: "ALARM-AGENT;ID=\"myID\":text\r\n",
+		},
+		{ // 7
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "ID"},
+				{Type: tokenParamValue, Data: "myID"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ALARM-AGENT:\r\n",
+		},
+		{ // 8
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "ID"},
+				{Type: tokenParamQuotedValue, Data: "myID"},
+				{Type: tokenParamName, Data: "ID"},
+				{Type: tokenParamQuotedValue, Data: "myID"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ALARM-AGENT;ID=\"myID\":text\r\n",
+		},
 	})
 }
