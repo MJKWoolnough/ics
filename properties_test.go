@@ -2653,5 +2653,33 @@ func TestPropAlarmAgent(t *testing.T) {
 			Error:  ErrInvalidText,
 			Output: "ALARM-AGENT:\r\n",
 		},
+		{ // 3
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "URI"},
+				{Type: tokenParamQuotedValue, Data: "http://example.com"},
+			},
+			Output: "ALARM-AGENT;URI=\"http://example.com\":text\r\n",
+		},
+		{ // 4
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "URI"},
+				{Type: tokenParamValue, Data: "http://example.com"},
+			},
+			Error:  ErrInvalidParam,
+			Output: "ALARM-AGENT:\r\n",
+		},
+		{ // 5
+			Value: "text",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "URI"},
+				{Type: tokenParamQuotedValue, Data: "http://example.com"},
+				{Type: tokenParamName, Data: "URI"},
+				{Type: tokenParamQuotedValue, Data: "http://another.com"},
+			},
+			Error:  ErrDuplicateParam,
+			Output: "ALARM-AGENT;URI=\"http://example.com\":text\r\n",
+		},
 	})
 }
