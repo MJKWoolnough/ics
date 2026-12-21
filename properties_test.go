@@ -2641,3 +2641,17 @@ func TestPropVersion(t *testing.T) {
 		},
 	})
 }
+
+func TestPropAlarmAgent(t *testing.T) {
+	testProps[PropAlarmAgent](t, []typeProp{
+		{ // 1
+			Value:  "text",
+			Output: "ALARM-AGENT:text\r\n",
+		},
+		{ // 2
+			Value:  "text;",
+			Error:  ErrInvalidText,
+			Output: "ALARM-AGENT:\r\n",
+		},
+	})
+}
