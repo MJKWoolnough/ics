@@ -9,7 +9,9 @@ import (
 )
 
 func TestFolder(t *testing.T) {
-	tests := []struct {
+	var buf bytes.Buffer
+
+	for n, test := range [...]struct {
 		Input, Output string
 	}{
 		{"A", "A"},
@@ -18,23 +20,27 @@ func TestFolder(t *testing.T) {
 		{"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ", "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVW\r\n XYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRS\r\n TUVWXYZ"},
 		{"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ\r\nABCDEFGHIJKLMNOPQRSTUVWXYZ", "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ\r\nABCDEFGHIJKLMNOPQRSTUVWXYZ"},
 		{"ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUV€XYZ", "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUV\r\n €XYZ"},
-	}
-	var buf bytes.Buffer
-	for n, test := range tests {
+	} {
 		io.Copy(&folder{w: &buf}, strings.NewReader(test.Input))
+
 		if str := buf.String(); str != test.Output {
 			t.Errorf("test %d.1: expecting output %q, got %q", n+1, test.Output, str)
 		}
+
 		buf.Reset()
+
 		f := &folder{w: &buf}
+
 		var b [4]byte
+
 		for _, r := range test.Input {
-			s := utf8.EncodeRune(b[:], r)
-			f.Write(b[:s])
+			f.Write(b[:utf8.EncodeRune(b[:], r)])
 		}
+
 		if str := buf.String(); str != test.Output {
 			t.Errorf("test %d.2: expecting output %q, got %q", n+1, test.Output, str)
 		}
+
 		buf.Reset()
 	}
 }
