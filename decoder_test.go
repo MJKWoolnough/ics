@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"fmt"
 	"io"
-	"net/url"
 	"reflect"
 	"strings"
 	"testing"
@@ -27,14 +26,14 @@ func indentWrite(v reflect.Value, indentLevel int, w writer) {
 	if v.Type().Kind() == reflect.Pointer {
 		if v.IsNil() {
 			w.WriteString("<nil>\n")
+
 			return
 		}
 
 		v = v.Elem()
 	}
-	if s, ok := v.Interface().(interface {
-		String() string
-	}); ok {
+
+	if s, ok := reflect.TypeAssert[fmt.Stringer](v); ok {
 		w.WriteString(s.String())
 	} else {
 		switch v.Type().Kind() {
@@ -93,10 +92,10 @@ func indentWrite(v reflect.Value, indentLevel int, w writer) {
 	w.WriteString("\n")
 }
 
-func indent(w io.Writer, indentLevel int) {
-	in := [1]byte{'	'}
+var in = [1]byte{'\t'}
 
-	for i := 0; i < indentLevel; i++ {
+func indent(w io.Writer, indentLevel int) {
+	for range indentLevel {
 		w.Write(in[:])
 	}
 }
@@ -150,12 +149,8 @@ func TestDecode(t *testing.T) {
 						},
 						UID: "uid1@example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "jsmith@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "jsmith@example.com",
 						},
 						DateTimeStart: &PropDateTimeStart{
 							DateTime: &DateTime{
@@ -228,24 +223,16 @@ func TestDecode(t *testing.T) {
 						},
 						UID: "guid-1.example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "mrbig@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "mrbig@example.com",
 						},
 						Attendee: []PropAttendee{
 							{
 								CalendarUserType:  CalendarUserTypeGroup.New(),
 								RSVP:              NewRSVP(true),
 								ParticipationRole: ParticipationRoleRequiredParticipant.New(),
-								CalendarAddress: CalendarAddress{
-									URL: url.URL{
-										Scheme: "mailto",
-										Opaque: "employee-A@example.com",
-									},
-								},
+								Scheme:            "mailto",
+								Opaque:            "employee-A@example.com",
 							},
 						},
 						Description: &PropDescription{
@@ -351,22 +338,14 @@ func TestDecode(t *testing.T) {
 						Sequence: NewSequence(2),
 						UID:      "uid4@example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "unclesam@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "unclesam@example.com",
 						},
 						Attendee: []PropAttendee{
 							{
 								ParticipationStatus: ParticipationStatusAccepted.New(),
-								CalendarAddress: CalendarAddress{
-									URL: url.URL{
-										Scheme: "mailto",
-										Opaque: "jqpublic@example.com",
-									},
-								},
+								Scheme:              "mailto",
+								Opaque:              "jqpublic@example.com",
 							},
 						},
 						Due: &PropDue{
@@ -390,11 +369,9 @@ func TestDecode(t *testing.T) {
 										{
 											FormatType: NewFormatType("audio/basic"),
 											URI: &URI{
-												URL: url.URL{
-													Scheme: "http",
-													Host:   "example.com",
-													Path:   "/pub/audio-files/ssbanner.aud",
-												},
+												Scheme: "http",
+												Host:   "example.com",
+												Path:   "/pub/audio-files/ssbanner.aud",
 											},
 										},
 									},
@@ -442,12 +419,8 @@ func TestDecode(t *testing.T) {
 						},
 						UID: "uid5@example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "jsmith@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "jsmith@example.com",
 						},
 						Status: StatusDraft.New(),
 						Class:  ClassPublic.New(),
@@ -505,12 +478,8 @@ func TestDecode(t *testing.T) {
 						},
 						UID: "uid5@example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "jsmith@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "jsmith@example.com",
 						},
 						DateTimeStart: &PropDateTimeStart{
 							DateTime: &DateTime{
@@ -524,42 +493,34 @@ func TestDecode(t *testing.T) {
 						},
 						FreeBusy: []PropFreeBusy{
 							{
-								Period: Period{
-									Start: DateTime{
-										Time: time.Date(1998, 3, 14, 23, 30, 0, 0, time.UTC),
-									},
-									End: DateTime{
-										Time: time.Date(1998, 3, 15, 0, 30, 0, 0, time.UTC),
-									},
+								Start: DateTime{
+									Time: time.Date(1998, 3, 14, 23, 30, 0, 0, time.UTC),
+								},
+								End: DateTime{
+									Time: time.Date(1998, 3, 15, 0, 30, 0, 0, time.UTC),
 								},
 							},
 							{
-								Period: Period{
-									Start: DateTime{
-										Time: time.Date(1998, 3, 16, 15, 30, 0, 0, time.UTC),
-									},
-									End: DateTime{
-										Time: time.Date(1998, 3, 16, 16, 30, 0, 0, time.UTC),
-									},
+								Start: DateTime{
+									Time: time.Date(1998, 3, 16, 15, 30, 0, 0, time.UTC),
+								},
+								End: DateTime{
+									Time: time.Date(1998, 3, 16, 16, 30, 0, 0, time.UTC),
 								},
 							},
 							{
-								Period: Period{
-									Start: DateTime{
-										Time: time.Date(1998, 3, 18, 3, 0, 0, 0, time.UTC),
-									},
-									End: DateTime{
-										Time: time.Date(1998, 3, 18, 4, 0, 0, 0, time.UTC),
-									},
+								Start: DateTime{
+									Time: time.Date(1998, 3, 18, 3, 0, 0, 0, time.UTC),
+								},
+								End: DateTime{
+									Time: time.Date(1998, 3, 18, 4, 0, 0, 0, time.UTC),
 								},
 							},
 						},
 						URL: &PropURL{
-							URL: url.URL{
-								Scheme: "http",
-								Host:   "www.example.com",
-								Path:   "/calendar/busytime/jsmith.ifb",
-							},
+							Scheme: "http",
+							Host:   "www.example.com",
+							Path:   "/calendar/busytime/jsmith.ifb",
 						},
 					},
 				},
