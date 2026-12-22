@@ -2,7 +2,6 @@ package ics
 
 import (
 	"bytes"
-	"net/url"
 	"reflect"
 	"strings"
 	"testing"
@@ -13,6 +12,7 @@ func TestEncode(t *testing.T) {
 	tzny, err := time.LoadLocation("America/New_York")
 	if err != nil {
 		t.Errorf("unexpected error: %s", err)
+
 		return
 	}
 
@@ -39,12 +39,8 @@ func TestEncode(t *testing.T) {
 						},
 						UID: "uid1@example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "jsmith@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "jsmith@example.com",
 						},
 						DateTimeStart: &PropDateTimeStart{
 							DateTime: &DateTime{
@@ -99,24 +95,16 @@ func TestEncode(t *testing.T) {
 						},
 						UID: "guid-1.example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "mrbig@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "mrbig@example.com",
 						},
 						Attendee: []PropAttendee{
 							{
 								CalendarUserType:  CalendarUserTypeGroup.New(),
 								RSVP:              NewRSVP(true),
 								ParticipationRole: ParticipationRoleRequiredParticipant.New(),
-								CalendarAddress: CalendarAddress{
-									URL: url.URL{
-										Scheme: "mailto",
-										Opaque: "employee-A@example.com",
-									},
-								},
+								Scheme:            "mailto",
+								Opaque:            "employee-A@example.com",
 							},
 						},
 						Description: &PropDescription{
@@ -234,22 +222,14 @@ func TestEncode(t *testing.T) {
 						Sequence: NewSequence(2),
 						UID:      "uid4@example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "unclesam@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "unclesam@example.com",
 						},
 						Attendee: []PropAttendee{
 							{
 								ParticipationStatus: ParticipationStatusAccepted.New(),
-								CalendarAddress: CalendarAddress{
-									URL: url.URL{
-										Scheme: "mailto",
-										Opaque: "jqpublic@example.com",
-									},
-								},
+								Scheme:              "mailto",
+								Opaque:              "jqpublic@example.com",
 							},
 						},
 						Due: &PropDue{
@@ -273,11 +253,9 @@ func TestEncode(t *testing.T) {
 										{
 											FormatType: NewFormatType("audio/basic"),
 											URI: &URI{
-												URL: url.URL{
-													Scheme: "http",
-													Host:   "example.com",
-													Path:   "/pub/audio-files/ssbanner.aud",
-												},
+												Scheme: "http",
+												Host:   "example.com",
+												Path:   "/pub/audio-files/ssbanner.aud",
 											},
 										},
 									},
@@ -324,12 +302,8 @@ func TestEncode(t *testing.T) {
 						},
 						UID: "uid5@example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "jsmith@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "jsmith@example.com",
 						},
 						Status: StatusDraft.New(),
 						Class:  ClassPublic.New(),
@@ -392,12 +366,8 @@ func TestEncode(t *testing.T) {
 						},
 						UID: "uid5@example.com",
 						Organizer: &PropOrganizer{
-							CalendarAddress: CalendarAddress{
-								URL: url.URL{
-									Scheme: "mailto",
-									Opaque: "jsmith@example.com",
-								},
-							},
+							Scheme: "mailto",
+							Opaque: "jsmith@example.com",
 						},
 						DateTimeStart: &PropDateTimeStart{
 							DateTime: &DateTime{
@@ -411,42 +381,34 @@ func TestEncode(t *testing.T) {
 						},
 						FreeBusy: []PropFreeBusy{
 							{
-								Period: Period{
-									Start: DateTime{
-										Time: time.Date(1998, 3, 14, 23, 30, 0, 0, time.UTC),
-									},
-									End: DateTime{
-										Time: time.Date(1998, 3, 15, 0, 30, 0, 0, time.UTC),
-									},
+								Start: DateTime{
+									Time: time.Date(1998, 3, 14, 23, 30, 0, 0, time.UTC),
+								},
+								End: DateTime{
+									Time: time.Date(1998, 3, 15, 0, 30, 0, 0, time.UTC),
 								},
 							},
 							{
-								Period: Period{
-									Start: DateTime{
-										Time: time.Date(1998, 3, 16, 15, 30, 0, 0, time.UTC),
-									},
-									End: DateTime{
-										Time: time.Date(1998, 3, 16, 16, 30, 0, 0, time.UTC),
-									},
+								Start: DateTime{
+									Time: time.Date(1998, 3, 16, 15, 30, 0, 0, time.UTC),
+								},
+								End: DateTime{
+									Time: time.Date(1998, 3, 16, 16, 30, 0, 0, time.UTC),
 								},
 							},
 							{
-								Period: Period{
-									Start: DateTime{
-										Time: time.Date(1998, 3, 18, 3, 0, 0, 0, time.UTC),
-									},
-									End: DateTime{
-										Time: time.Date(1998, 3, 18, 4, 0, 0, 0, time.UTC),
-									},
+								Start: DateTime{
+									Time: time.Date(1998, 3, 18, 3, 0, 0, 0, time.UTC),
+								},
+								End: DateTime{
+									Time: time.Date(1998, 3, 18, 4, 0, 0, 0, time.UTC),
 								},
 							},
 						},
 						URL: &PropURL{
-							URL: url.URL{
-								Scheme: "http",
-								Host:   "www.example.com",
-								Path:   "/calendar/busytime/jsmith.ifb",
-							},
+							Scheme: "http",
+							Host:   "www.example.com",
+							Path:   "/calendar/busytime/jsmith.ifb",
 						},
 					},
 				},
