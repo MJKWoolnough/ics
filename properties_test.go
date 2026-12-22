@@ -2825,3 +2825,25 @@ func TestPropProximity(t *testing.T) {
 		},
 	})
 }
+
+func TestPropGeoLocation(t *testing.T) {
+	testProps[PropGeoLocation](t, []typeProp{
+		{ // 1
+			Value:  "http://example.com",
+			Output: "GEO-LOCATION:http://example.com\r\n",
+		},
+		{ // 2
+			Value:  "http://a%:b@example.com",
+			Error:  url.EscapeError("%"),
+			Output: "GEO-LOCATION:http://example.com\r\n",
+		},
+		{ // 3
+			Value: "http://example.com",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "GEO-LOCATION:http://example.com\r\n",
+		},
+	})
+}
