@@ -37,9 +37,8 @@ func newTokeniser(r io.Reader) *parser.Parser {
 
 func parseName(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
 	next := t.AcceptRun(ianaToken)
-	name := t.Get()
 
-	if len(name) == 0 {
+	if t.Len() == 0 {
 		if next == -1 {
 			return t.Done()
 		}
@@ -51,19 +50,11 @@ func parseName(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
 
 	switch next {
 	case ';':
-		return parser.Token{
-			Type: tokenName,
-			Data: name,
-		}, parseParamName
+		return t.Return(tokenName, parseParamName)
 	case ':':
-		return parser.Token{
-			Type: tokenName,
-			Data: name,
-		}, parseValue
+		return t.Return(tokenName, parseValue)
 	default:
-		t.Err = ErrInvalidContentLineName
-
-		return t.Error()
+		return t.ReturnError(ErrInvalidContentLineName)
 	}
 }
 
@@ -72,9 +63,7 @@ func parseParamName(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
 	t.Get()
 
 	if t.AcceptRun(ianaToken) != '=' {
-		t.Err = ErrInvalidContentLineParamName
-
-		return t.Error()
+		return t.ReturnError(ErrInvalidContentLineParamName)
 	}
 
 	return t.Return(tokenParamName, parseParamValue)
@@ -90,9 +79,7 @@ func parseParamValue(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
 		t.Get()
 
 		if t.ExceptRun(nonsafeChars[:33]) != '"' {
-			t.Err = ErrInvalidContentLineQuotedParamValue
-
-			return t.Error()
+			return t.ReturnError(ErrInvalidContentLineQuotedParamValue)
 		}
 
 		tk.Type = tokenParamQuotedValue
@@ -114,9 +101,7 @@ func parseParamValue(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
 		return tk, parseValue
 	}
 
-	t.Err = ErrInvalidContentLineParamValue
-
-	return t.Error()
+	return t.ReturnError(ErrInvalidContentLineParamValue)
 }
 
 func parseValue(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
@@ -141,9 +126,7 @@ func parseValue(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
 		return t.Return(tokenValue, nil)
 	}
 
-	t.Err = ErrInvalidContentLineValue
-
-	return t.Error()
+	return t.ReturnError(ErrInvalidContentLineValue)
 }
 
 func phrase(p *parser.Parser) (parser.Phrase, parser.PhraseFunc) {
