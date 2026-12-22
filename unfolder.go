@@ -57,8 +57,7 @@ func (u *unfolder) Read(p []byte) (int, error) {
 
 	for err == nil {
 		if lq := len(q); lq > 0 && q[lq-1] == '\r' {
-			u.bufLen, err = u.r.Read(u.buf[:])
-			if u.bufLen < 2 {
+			if u.bufLen, err = u.r.Read(u.buf[:]); u.bufLen < 2 {
 				break
 			}
 
