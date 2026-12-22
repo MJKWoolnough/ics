@@ -2847,3 +2847,25 @@ func TestPropGeoLocation(t *testing.T) {
 		},
 	})
 }
+
+func TestPropDefaultAlarm(t *testing.T) {
+	testProps[PropDefaultAlarm](t, []typeProp{
+		{ // 1
+			Value:  "TRUE",
+			Output: "DEFAULT-ALARM:TRUE\r\n",
+		},
+		{ // 2
+			Value:  "UNKNOWN",
+			Error:  ErrInvalidBoolean,
+			Output: "DEFAULT-ALARM:\r\n",
+		},
+		{ // 3
+			Value: "FALSE",
+			Params: []parser.Token{
+				{Type: tokenParamName, Data: "OTHER"},
+				{Type: tokenParamValue, Data: "a"},
+			},
+			Output: "DEFAULT-ALARM:FALSE\r\n",
+		},
+	})
+}
