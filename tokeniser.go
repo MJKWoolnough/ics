@@ -48,6 +48,7 @@ func parseName(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
 
 		return t.Error()
 	}
+
 	switch next {
 	case ';':
 		return parser.Token{
@@ -99,7 +100,6 @@ func parseParamValue(t *parser.Tokeniser) (parser.Token, parser.TokenFunc) {
 
 		t.Accept("\"")
 	} else {
-
 		t.ExceptRun(nonsafeChars)
 		tk.Type = tokenParamValue
 		tk.Data = t.Get()
