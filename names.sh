@@ -6,7 +6,7 @@ while read line; do
 	names["$(echo "$line" | cut -d'=' -f1)"]="$(echo "$line" | cut -d'=' -f2)";
 done < "names.gen";
 
-function getName() {
+getName() {
 	(
 		IFS=" ";
 		name="${names[$1]}";

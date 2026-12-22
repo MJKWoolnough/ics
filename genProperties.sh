@@ -8,7 +8,7 @@ declare valueType=false;
 declare -a values;
 declare -a params;
 
-function printProperty() {
+printProperty() {
 	if [ -z "$currProperty" ]; then
 		return;
 	fi;
@@ -448,28 +448,24 @@ function printProperty() {
 	echo "	\"vimagination.zapto.org/parser\"";
 	echo ")";
 	echo;
-	{
-		IFS="
-		";
 
-		while read line; do
-			if [ "${line:0:1}" != "	" ]; then
-				printProperty;
+	while IFS= read -r line; do
+		if [ "${line:0:1}" != "	" ]; then
+			printProperty;
 
-				currProperty="$(echo "$line" | cut -d':' -f1)";
-				vs="$(echo "$line" | cut -d':' -f2)";
+			currProperty="$(echo "$line" | cut -d':' -f1)";
+			vs="$(echo "$line" | cut -d':' -f2)";
 
-				if [ "${vs:0:1}" = "!" ]; then
-					valueType=true;
-					vs="${vs:1}";
-				fi;
-
-				values=( $(echo -n "$vs" | tr "|" "\n") );
-			else
-				params[${#params[@]}]="${line:1}";
+			if [ "${vs:0:1}" = "!" ]; then
+				valueType=true;
+				vs="${vs:1}";
 			fi;
-		done;
-	} < "properties.gen";
+
+			mapfile -t -d '|' values < <(printf '%s' "$vs")
+		else
+			params+=( "${line:1}" );
+		fi;
+	done < "properties.gen";
 
 	printProperty;
 
@@ -481,29 +477,28 @@ function printProperty() {
 	echo "const (";
 	echo "	errDecodingProp      = \"error decoding %s->%s: %w\"";
 	echo "	errValidatingProp    = \"error validating %s->%s: %w\"";
-	{
-		while read line; do
-			if [ "${line:0:1}" == "	" ]; then
-				continue;
-			fi;
 
-			keyword="$(echo "$line" | cut -d':' -f1 | cut -d'#' -f1)";
+	while IFS= read -r line; do
+		if [ "${line:0:1}" == "	" ]; then
+			continue;
+		fi;
 
-			if [ "$keyword" = "TZID" -o "$keyword" = "URI" ]; then
-				continue;
-			fi;
+		keyword="$(echo "$line" | cut -d':' -f1 | cut -d'#' -f1)";
 
-			type="$(getName "$keyword")";
+		if [ "$keyword" = "TZID" -o "$keyword" = "URI" ]; then
+			continue;
+		fi;
 
-			echo -n "	c$type";
+		type="$(getName "$keyword")";
 
-			for i in $(seq $(( 20 - ${#type} ))); do
-				echo -n " ";
-			done;
+		echo -n "	c$type";
 
-			echo "= \"$type\"";
+		for i in $(seq $(( 20 - ${#type} ))); do
+			echo -n " ";
 		done;
-	} < "properties.gen";
+
+		echo "= \"$type\"";
+	done < "properties.gen";
 
 	echo ")";
 ) > "properties.go";
