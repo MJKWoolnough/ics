@@ -1535,6 +1535,10 @@ func (u UTCOffset) encode(w writer) {
 	if o < 0 {
 		b = append(b, '-')
 		o = -o
+	} else {
+		// RFC 5545 §3.3.14: time-numzone requires a sign, and the plus
+		// sign must be specified for positive (and zero) offsets.
+		b = append(b, '+')
 	}
 
 	s := byte(o % 60)

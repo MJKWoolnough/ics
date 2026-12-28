@@ -1190,25 +1190,25 @@ func TestUTCOffset(t *testing.T) {
 			Data:   "0100",
 			Input:  new(UTCOffset),
 			Match:  newUTC(3600),
-			Output: "0100",
+			Output: "+0100",
 		},
 		{ // 2
 			Data:   "0230",
 			Input:  new(UTCOffset),
 			Match:  newUTC(9000),
-			Output: "0230",
+			Output: "+0230",
 		},
 		{ // 3
 			Data:   "023045",
 			Input:  new(UTCOffset),
 			Match:  newUTC(9045),
-			Output: "023045",
+			Output: "+023045",
 		},
 		{ // 4
 			Data:   "+0230",
 			Input:  new(UTCOffset),
 			Match:  newUTC(9000),
-			Output: "0230",
+			Output: "+0230",
 		},
 		{ // 5
 			Data:   "-0230",
@@ -1280,6 +1280,51 @@ func TestUTCOffset(t *testing.T) {
 			Data:  "-000000",
 			Input: new(UTCOffset),
 			Error: ErrInvalidOffset,
+		},
+	})
+}
+
+// TestUTCOffsetEncodeSign verifies that positive (and zero) offsets are
+// encoded with an explicit '+' sign, as required by RFC 5545 §3.3.14
+// (time-numzone = ("+" / "-") time-hour time-minute [time-second]).
+// Regression test for https://github.com/MJKWoolnough/ics/issues/5.
+func TestUTCOffsetEncodeSign(t *testing.T) {
+	newUTC := func(i int) *UTCOffset {
+		u := UTCOffset(i)
+
+		return &u
+	}
+
+	testType(t, []typeTest{
+		{ // 1: positive offset decoded from signed input
+			Data:   "+0100",
+			Input:  new(UTCOffset),
+			Match:  newUTC(3600),
+			Output: "+0100",
+		},
+		{ // 2: positive offset decoded from unsigned input
+			Data:   "0230",
+			Input:  new(UTCOffset),
+			Match:  newUTC(9000),
+			Output: "+0230",
+		},
+		{ // 3: positive offset with seconds
+			Data:   "023045",
+			Input:  new(UTCOffset),
+			Match:  newUTC(9045),
+			Output: "+023045",
+		},
+		{ // 4: zero offset
+			Data:   "0000",
+			Input:  new(UTCOffset),
+			Match:  newUTC(0),
+			Output: "+0000",
+		},
+		{ // 5: negative offset keeps its sign
+			Data:   "-0230",
+			Input:  new(UTCOffset),
+			Match:  newUTC(-9000),
+			Output: "-0230",
 		},
 	})
 }
