@@ -2492,12 +2492,12 @@ func TestPropTimezoneOffsetFrom(t *testing.T) {
 	testProps[PropTimezoneOffsetFrom](t, []typeProp{
 		{ // 1
 			Value:  "0100",
-			Output: "TZOFFSETFROM:0100\r\n",
+			Output: "TZOFFSETFROM:+0100\r\n",
 		},
 		{ // 2
 			Value:  "x",
 			Error:  ErrInvalidOffset,
-			Output: "TZOFFSETFROM:0000\r\n",
+			Output: "TZOFFSETFROM:+0000\r\n",
 		},
 		{ // 3
 			Value: "0200",
@@ -2505,7 +2505,7 @@ func TestPropTimezoneOffsetFrom(t *testing.T) {
 				{Type: tokenParamName, Data: "OTHER"},
 				{Type: tokenParamValue, Data: "a"},
 			},
-			Output: "TZOFFSETFROM:0200\r\n",
+			Output: "TZOFFSETFROM:+0200\r\n",
 		},
 	})
 }
@@ -2514,12 +2514,12 @@ func TestPropTimezoneOffsetTo(t *testing.T) {
 	testProps[PropTimezoneOffsetTo](t, []typeProp{
 		{ // 1
 			Value:  "0100",
-			Output: "TZOFFSETTO:0100\r\n",
+			Output: "TZOFFSETTO:+0100\r\n",
 		},
 		{ // 2
 			Value:  "x",
 			Error:  ErrInvalidOffset,
-			Output: "TZOFFSETTO:0000\r\n",
+			Output: "TZOFFSETTO:+0000\r\n",
 		},
 		{ // 3
 			Value: "0200",
@@ -2527,7 +2527,7 @@ func TestPropTimezoneOffsetTo(t *testing.T) {
 				{Type: tokenParamName, Data: "OTHER"},
 				{Type: tokenParamValue, Data: "a"},
 			},
-			Output: "TZOFFSETTO:0200\r\n",
+			Output: "TZOFFSETTO:+0200\r\n",
 		},
 	})
 }
